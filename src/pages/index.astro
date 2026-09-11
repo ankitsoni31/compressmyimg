@@ -1,11 +1,75 @@
 ---
-import Welcome from '../components/Welcome.astro';
 import Layout from '../layouts/Layout.astro';
+import Header from '../components/Header.astro';
+import Footer from '../components/Footer.astro';
+import CompressorWidget from '../components/CompressorWidget.astro';
 
-// Welcome to Astro! Wondering what to do next? Check out the Astro documentation at https://docs.astro.build
-// Don't want to use any of this? Delete everything in this file, the `assets`, `components`, and `layouts` directories, and start fresh.
+const seoTitle = "Compress Image Online Free | Reduce Image Size Instantly";
+const seoDescription = "Free online image compressor. Compress image size to 50kb, 200kb, 1mb, or any custom size without losing quality. Private, fast, and secure.";
 ---
 
-<Layout>
-	<Welcome />
+<Layout title={seoTitle} description={seoDescription} canonical="https://compressmyimg.com/">
+  <Header />
+  <main id="main-content">
+    <CompressorWidget />
+
+    <!-- SEO Content Section -->
+    <section style="padding: 64px 0; border-top: 1px solid var(--color-hairline); background-color: var(--color-canvas);" aria-label="About Image Compression">
+      <div class="container-main">
+        <div style="max-width: 860px; margin: 0 auto; color: var(--color-body); font-size: 16px; line-height: 1.6;">
+          
+          <h2 style="font-size: clamp(24px, 3vw, 32px); font-weight: 600; color: var(--color-ink); margin: 0 0 24px; letter-spacing: -0.8px; border-bottom: 1px solid var(--color-hairline); padding-bottom: 12px;" data-i18n="seo.h1">
+            Compress Image Size Instantly Without Losing Quality
+          </h2>
+          <p style="margin-bottom: 24px;" data-i18n-html="seo.p1">
+            Welcome to CompressMyImg, the fastest and most secure way to <strong>compress image</strong> files directly in your web browser. Whether you are a web developer trying to optimize a site, a photographer sharing your portfolio, or just someone looking to free up storage space, you will eventually need to reduce the size of your photos. Our tool allows you to <strong>compress image size</strong> instantly without any noticeable loss in visual quality.
+          </p>
+          <p style="margin-bottom: 40px;" data-i18n-html="seo.p2">
+            Unlike other tools that force you to upload your personal photos to a remote server, our platform lets you <strong>compress image online</strong> using the processing power of your own device. This means your files never leave your computer or phone, ensuring complete privacy and lightning-fast speeds.
+          </p>
+
+          <h2 style="font-size: 24px; font-weight: 600; color: var(--color-ink); margin: 0 0 16px; letter-spacing: -0.5px;" data-i18n="seo.h2">How to Compress Image Online Free</h2>
+          <p style="margin-bottom: 16px;" data-i18n-html="seo.p3">
+            Learning <strong>how to compress image</strong> files should not require complex software, technical knowledge, or paid subscriptions. We have designed our tool to be incredibly intuitive and accessible. Here is a simple step-by-step guide on how you can <strong>free compress image</strong> files today:
+          </p>
+          <ol style="margin-bottom: 24px; padding-left: 24px; display: flex; flex-direction: column; gap: 12px;">
+            <li data-i18n-html="seo.li1"><strong>Upload your file:</strong> Drag and drop your JPG, PNG, or WebP files into the upload zone above. You can also click to browse your device.</li>
+            <li data-i18n-html="seo.li2"><strong>Select your target size:</strong> Choose from our convenient preset buttons to <strong>compress image to 50kb</strong>, 100kb, <strong>compress image to 200kb</strong>, <strong>compress image to 1mb</strong>, or even <strong>compress image to 5mb</strong>. If you need a specific custom size for an application form, simply use the custom input field.</li>
+            <li data-i18n-html="seo.li3"><strong>Click Compress:</strong> Hit the compress button and our intelligent client-side engine will process your request instantly.</li>
+            <li data-i18n-html="seo.li4"><strong>Download:</strong> Save the compressed files individually or download them all at once as a convenient ZIP archive.</li>
+          </ol>
+          <p style="margin-bottom: 40px;" data-i18n-html="seo.p4">
+            Are you wondering <strong>how to compress image on iphone</strong> or Android? It works exactly the same way! Since CompressMyImg runs entirely in your mobile web browser, you can easily reduce photo sizes straight from your mobile camera roll without installing any third-party apps.
+          </p>
+
+          <h2 style="font-size: 24px; font-weight: 600; color: var(--color-ink); margin: 0 0 16px; letter-spacing: -0.5px;" data-i18n="seo.h3">Perfect for Every Target File Size</h2>
+          <p style="margin-bottom: 16px;" data-i18n-html="seo.p5">
+            Many government portals, job applications, university forms, and visa applications have strict file size limits. They often require you to upload a photo under a specific threshold, which can be frustrating. With our tool, you don't have to guess the right quality slider to hit the mark. You simply tell us exactly what <strong>compress image file size</strong> you need.
+          </p>
+          <ul style="margin-bottom: 24px; padding-left: 24px; display: flex; flex-direction: column; gap: 12px;">
+            <li data-i18n-html="seo.li5"><strong>Compress image to 50kb:</strong> Ideal for strict online application forms, digital signature uploads, and passport photo submissions.</li>
+            <li data-i18n-html="seo.li6"><strong>Compress image to 200kb:</strong> Perfect for standard document uploads, forum avatars, and general social media sharing.</li>
+            <li data-i18n-html="seo.li7"><strong>Compress image to 1mb:</strong> Great for sharing high-quality photos over email or messaging apps without eating up your mobile data.</li>
+            <li data-i18n-html="seo.li8"><strong>Compress image to 5mb:</strong> Useful for reducing massive raw exports or high-resolution smartphone camera shots into manageable sizes for cloud storage and backups.</li>
+          </ul>
+          <p style="margin-bottom: 40px;" data-i18n-html="seo.p6">
+            By targeting the exact file size you need, you can effectively <strong>compress image without losing quality</strong> beyond what is absolutely necessary to meet your constraints.
+          </p>
+
+          <h2 style="font-size: 24px; font-weight: 600; color: var(--color-ink); margin: 0 0 16px; letter-spacing: -0.5px;" data-i18n="seo.h4">Why Compress Image for Website and Web Performance?</h2>
+          <p style="margin-bottom: 16px;" data-i18n-html="seo.p7">
+            If you are a webmaster, marketer, or blogger, you already know how crucial page speed is for search engine optimization (SEO) and user experience. When you <strong>compress image for website</strong> optimization, you significantly reduce the amount of data your visitors need to download when they land on your page.
+          </p>
+          <p style="margin-bottom: 40px;" data-i18n-html="seo.p8">
+            Large, unoptimized photos are the number one cause of slow-loading websites. By using our tool to <strong>compress image for web</strong>, you ensure that your pages load in milliseconds rather than seconds. This leads to lower bounce rates, higher user engagement, and better rankings on search engines like Google. We natively support WebP conversion, which is the modern standard for web imagery, offering superior compression characteristics compared to legacy formats like JPEG and PNG.
+          </p>
+
+
+
+        </div>
+      </div>
+    </section>
+
+  </main>
+  <Footer />
 </Layout>

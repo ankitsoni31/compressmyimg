@@ -1,0 +1,1015 @@
+---
+// CompressorWidget.astro — Core compression tool
+---
+
+<!-- ═══════════════════════════════════════════════
+     HERO SECTION — headline + intro text
+════════════════════════════════════════════════ -->
+<section
+  class="hero-mesh"
+  style="padding: 80px 0 64px;"
+  aria-labelledby="hero-heading"
+>
+  <div class="container-main" style="text-align: center;">
+    <!-- Eyebrow -->
+    <p class="eyebrow" style="margin: 0 0 16px; letter-spacing: 0.08em;">
+      <span data-i18n="hero.eyebrow">Free &middot; Private &middot; No Sign-Up</span>
+    </p>
+
+    <!-- H1 -->
+    <h1
+      id="hero-heading"
+      style="
+        font-family: var(--font-sans);
+        font-size: clamp(32px, 5vw, 52px);
+        font-weight: 600;
+        line-height: 1.05;
+        letter-spacing: -0.04em;
+        color: var(--color-ink);
+        margin: 0 0 20px;
+        max-width: 700px;
+        margin-left: auto;
+        margin-right: auto;
+      "
+    >
+      <span data-i18n="hero.heading1">Compress Images to</span><br />
+      <span class="hero-accent" data-i18n="hero.heading2">Any Target Size</span>
+    </h1>
+
+    <!-- Sub-headline -->
+    <p
+      style="
+        font-size: 16px;
+        font-weight: 400;
+        line-height: 24px;
+        color: var(--color-body);
+        margin: 0 auto 40px;
+        max-width: 520px;
+      "
+    >
+      <span data-i18n="hero.sub">Upload your JPG, PNG, or WebP image and compress it to exactly the file size you need — instantly, in your browser.</span>
+    </p>
+
+    <!-- Feature pills -->
+    <div style="display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; margin-bottom: 0;">
+      {[
+        { icon: '🎯', text: 'Target-size compression', i18n: 'hero.pill1' },
+        { icon: '🔒', text: 'Private — no uploads',     i18n: 'hero.pill2' },
+        { icon: '⚡', text: 'Instant processing',        i18n: 'hero.pill3' },
+        { icon: '📦', text: 'Bulk compression',          i18n: 'hero.pill4' },
+      ].map(f => (
+        <span style="display: inline-flex; align-items: center; gap: 6px; font-size: 13px; color: var(--color-body); background-color: var(--color-elevated); border: 1px solid var(--color-hairline); border-radius: 100px; padding: 5px 12px;">
+          <span aria-hidden="true">{f.icon}</span><span data-i18n={f.i18n}>{f.text}</span>
+        </span>
+      ))}
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════════════════
+     COMPRESSOR TOOL — the main widget
+════════════════════════════════════════════════ -->
+<section
+  style="padding: 0 0 80px;"
+  aria-label="Image compressor tool"
+>
+  <div class="container-main">
+    <div style="max-width: 860px; margin: 0 auto;">
+
+      <!-- ── STEP 1: Upload Zone ── -->
+      <div
+        id="upload-section"
+        style="margin-bottom: 24px;"
+      >
+        <div
+          id="drop-zone"
+          class="drop-zone"
+          style="padding: 48px 24px; text-align: center; position: relative; margin-top: -32px;"
+          role="button"
+          tabindex="0"
+          aria-label="Click or drag and drop to upload images"
+        >
+          <input
+            type="file"
+            id="file-input"
+            accept=".jpg,.jpeg,.png,.webp"
+            multiple
+            style="position: absolute; inset: 0; opacity: 0; cursor: pointer; width: 100%; height: 100%;"
+            aria-label="Upload image files"
+          />
+
+          <!-- Upload icon -->
+          <div style="margin-bottom: 16px;">
+            <svg width="40" height="40" viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg" style="color: var(--color-mute); margin: 0 auto;" aria-hidden="true">
+              <rect width="40" height="40" rx="12" fill="var(--color-hairline-soft)"/>
+              <path d="M20 26V14M20 14L15 19M20 14L25 19" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+              <path d="M13 28H27" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+            </svg>
+          </div>
+
+          <p style="font-size: 16px; font-weight: 500; color: var(--color-ink); margin: 0 0 6px;">
+            <span data-i18n="drop.title">Drop images here, or</span> <span style="color: var(--color-link); text-decoration: underline; text-underline-offset: 3px;" data-i18n="drop.browse">click to browse</span>
+          </p>
+          <p style="font-size: 13px; color: var(--color-mute); margin: 0;">
+            <span data-i18n="drop.hint">Supports JPG, JPEG, PNG, WebP &middot; Up to 50 files at once</span>
+          </p>
+        </div>
+      </div>
+
+      <!-- ── STEP 2: Target Size Picker (hidden until files selected) ── -->
+      <div id="controls-section" style="display: none; margin-bottom: 24px;">
+        <div class="card" style="padding: 28px;">
+
+          <!-- Section header -->
+          <div style="display: flex; align-items: center; justify-content: space-between; margin-bottom: 20px; flex-wrap: wrap; gap: 12px;">
+            <div>
+              <p class="eyebrow" style="margin: 0 0 4px;"><span data-i18n="controls.step2">Step 2</span></p>
+              <h2 style="font-size: 16px; font-weight: 600; color: var(--color-ink); margin: 0; letter-spacing: -0.3px;">
+                <span data-i18n="controls.chooseTarget">Choose Target File Size</span>
+              </h2>
+            </div>
+            <!-- File count badge -->
+            <span id="file-count-badge" class="badge-success" style="font-size: 13px; padding: 4px 10px;"></span>
+          </div>
+
+          <!-- Preset size pills -->
+          <div
+            id="preset-pills"
+            style="display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 20px;"
+            role="group"
+            aria-label="Preset target sizes"
+          >
+            {[
+              { label: '5 KB', value: 5 },
+              { label: '10 KB', value: 10 },
+              { label: '20 KB', value: 20 },
+              { label: '50 KB', value: 50 },
+              { label: '100 KB', value: 100 },
+              { label: '200 KB', value: 200 },
+              { label: '500 KB', value: 500 },
+              { label: '1 MB', value: 1024 },
+            ].map(preset => (
+              <button
+                class="preset-pill"
+                data-value={preset.value}
+                data-label={preset.label}
+                aria-pressed="false"
+                type="button"
+              >
+                {preset.label}
+              </button>
+            ))}
+          </div>
+
+          <!-- Custom size input -->
+          <div style="display: flex; align-items: center; gap: 10px; flex-wrap: wrap;">
+            <span style="font-size: 14px; color: var(--color-body); white-space: nowrap;" data-i18n="controls.orCustom">Or enter custom:</span>
+            <div style="display: flex; align-items: center; gap: 8px; flex: 1; min-width: 200px;">
+              <input
+                type="number"
+                id="custom-size-input"
+                class="input-field"
+                placeholder="e.g. 75"
+                min="1"
+                max="50000"
+                style="max-width: 120px; flex: none;"
+                aria-label="Custom target size value"
+              />
+              <select
+                id="custom-size-unit"
+                class="input-field"
+                style="max-width: 80px; flex: none;"
+                aria-label="Size unit"
+              >
+                <option value="kb">KB</option>
+                <option value="mb">MB</option>
+              </select>
+              <button
+                id="apply-custom-btn"
+                class="btn-sm"
+                type="button"
+                aria-label="Apply custom target size"
+              >
+                <span data-i18n="controls.apply">Apply</span>
+              </button>
+            </div>
+          </div>
+
+          <!-- Selected target display -->
+          <div id="selected-target-display" style="display: none; margin-top: 16px; padding: 12px 16px; background-color: var(--color-hairline-soft); border-radius: 8px;">
+            <span style="font-size: 13px; color: var(--color-body);">
+              <span data-i18n="controls.target">Target:</span> <strong id="selected-target-text" style="color: var(--color-ink);"></strong>
+            </span>
+          </div>
+
+          <!-- Compress button -->
+          <div style="margin-top: 24px; display: flex; gap: 12px; flex-wrap: wrap; align-items: center;">
+            <button
+              id="compress-btn"
+              class="btn-primary"
+              type="button"
+              disabled
+              style="min-width: 180px; height: 44px;"
+              aria-label="Start compression"
+            >
+              <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+                <path d="M8 14C11.314 14 14 11.314 14 8C14 4.686 11.314 2 8 2C4.686 2 2 4.686 2 8C2 11.314 4.686 14 8 14Z" stroke="currentColor" stroke-width="1.2"/>
+                <path d="M5.5 8L7.5 10L10.5 6.5" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+              <span data-i18n="controls.compressBtn">Compress Images</span>
+            </button>
+            <button
+              id="clear-btn"
+              class="btn-sm"
+              type="button"
+              style="height: 44px;"
+            >
+              <span data-i18n="controls.clearAll">Clear all</span>
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- ── STEP 3: Processing state ── -->
+      <div id="processing-section" style="display: none; margin-bottom: 24px;">
+        <div class="card" style="padding: 32px; text-align: center;">
+          <div style="display: flex; flex-direction: column; align-items: center; gap: 16px;">
+            <div class="spinner" style="width: 32px; height: 32px; border-width: 3px;"></div>
+            <div>
+              <p style="font-size: 15px; font-weight: 500; color: var(--color-ink); margin: 0 0 4px;" id="processing-label">
+                <span data-i18n="processing.label">Compressing images…</span>
+              </p>
+              <p style="font-size: 13px; color: var(--color-mute); margin: 0;" id="processing-sub">
+                <span data-i18n="processing.sub">This may take a moment for larger files</span>
+              </p>
+            </div>
+            <!-- Progress bar -->
+            <div style="width: 100%; max-width: 300px; height: 4px; background-color: var(--color-hairline); border-radius: 2px; overflow: hidden;">
+              <div id="progress-bar" style="height: 100%; background-color: var(--color-ink); border-radius: 2px; width: 0%; transition: width 0.3s ease;"></div>
+            </div>
+            <p style="font-size: 12px; color: var(--color-mute); margin: 0;" id="progress-text">0%</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- ── STEP 4: Results ── -->
+      <div id="results-section" style="display: none;">
+
+        <!-- Results header + bulk actions -->
+        <div style="display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 12px; margin-bottom: 20px;">
+          <div>
+            <p class="eyebrow" style="margin: 0 0 4px;"><span data-i18n="results.eyebrow">Results</span></p>
+            <h2 style="font-size: 16px; font-weight: 600; color: var(--color-ink); margin: 0; letter-spacing: -0.3px;">
+              <span data-i18n="results.complete">Compression Complete</span>
+            </h2>
+          </div>
+          <div style="display: flex; gap: 8px; align-items: center; flex-wrap: wrap;">
+            <button id="compress-more-btn" class="btn-sm" type="button">
+              <span data-i18n="results.addMore">+ Add more images</span>
+            </button>
+            <button id="download-all-btn" class="btn-sm-primary" type="button" style="display: none;">
+              <svg width="14" height="14" viewBox="0 0 14 14" fill="none" aria-hidden="true">
+                <path d="M7 1V10M7 10L4 7M7 10L10 7" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/>
+                <path d="M1 12H13" stroke="currentColor" stroke-width="1.2" stroke-linecap="round"/>
+              </svg>
+              <span data-i18n="results.downloadAll">Download All (.zip)</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Summary stats bar -->
+        <div id="summary-bar" style="display: none; background-color: var(--color-elevated); border: 1px solid var(--color-hairline); border-radius: 12px; padding: 16px 20px; margin-bottom: 20px;">
+          <div style="display: flex; flex-wrap: wrap; gap: 24px;">
+            <div>
+              <p style="font-size: 11px; color: var(--color-mute); margin: 0 0 2px; text-transform: uppercase; letter-spacing: 0.05em; font-family: var(--font-mono);" data-i18n="stats.count">Files Processed</p>
+              <p id="stat-count" style="font-size: 20px; font-weight: 600; color: var(--color-ink); margin: 0; letter-spacing: -0.5px;">0</p>
+            </div>
+            <div>
+              <p style="font-size: 11px; color: var(--color-mute); margin: 0 0 2px; text-transform: uppercase; letter-spacing: 0.05em; font-family: var(--font-mono);" data-i18n="stats.original">Original Total</p>
+              <p id="stat-original" style="font-size: 20px; font-weight: 600; color: var(--color-ink); margin: 0; letter-spacing: -0.5px;">0 KB</p>
+            </div>
+            <div>
+              <p style="font-size: 11px; color: var(--color-mute); margin: 0 0 2px; text-transform: uppercase; letter-spacing: 0.05em; font-family: var(--font-mono);" data-i18n="stats.compressed">Compressed Total</p>
+              <p id="stat-compressed" style="font-size: 20px; font-weight: 600; color: var(--color-ink); margin: 0; letter-spacing: -0.5px;">0 KB</p>
+            </div>
+            <div>
+              <p style="font-size: 11px; color: var(--color-mute); margin: 0 0 2px; text-transform: uppercase; letter-spacing: 0.05em; font-family: var(--font-mono);" data-i18n="stats.saved">Space Saved</p>
+              <p id="stat-saved" style="font-size: 20px; font-weight: 600; color: var(--color-success); margin: 0; letter-spacing: -0.5px;">0%</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Results grid -->
+        <div
+          id="results-grid"
+          style="display: grid; grid-template-columns: repeat(auto-fill, minmax(320px, 1fr)); gap: 16px;"
+          aria-label="Compression results"
+        >
+          <!-- Cards injected by JS -->
+        </div>
+      </div>
+
+      <!-- ── Error message area ── -->
+      <div id="error-area" style="display: none; margin-top: 16px;" role="alert" aria-live="polite">
+        <!-- Error cards injected by JS -->
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════════════════
+     HOW IT WORKS — simple 3-step section
+════════════════════════════════════════════════ -->
+<section
+  style="padding: 64px 0; border-top: 1px solid var(--color-hairline); background-color: var(--color-elevated);"
+  aria-labelledby="how-it-works-heading"
+>
+  <div class="container-main">
+    <div style="text-align: center; margin-bottom: 40px;">
+      <p class="eyebrow" style="margin: 0 0 8px;"><span data-i18n="hiw.eyebrow">How it works</span></p>
+      <h2
+        id="how-it-works-heading"
+        style="font-size: clamp(24px, 3vw, 32px); font-weight: 600; color: var(--color-ink); margin: 0; letter-spacing: -0.8px;"
+      >
+        <span data-i18n="hiw.heading">Three steps to the perfect size</span>
+      </h2>
+    </div>
+
+    <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 16px; max-width: 860px; margin: 0 auto;">
+      {[
+        {
+          step: '01',
+          icon: `<svg width="24" height="24" viewBox="0 0 24 24" fill="none"><path d="M12 16V4M12 4L8 8M12 4L16 8" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/><path d="M4 20H20" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>`,
+          title: 'Upload',
+          desc: 'Drop one or multiple JPG, PNG, or WebP images onto the upload zone.',
+          titleKey: 'hiw.step1',
+          descKey:  'hiw.step1desc',
+        },
+        {
+          step: '02',
+          icon: `<svg width="24" height="24" viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="8" stroke="currentColor" stroke-width="1.5"/><path d="M12 8V12L15 14" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>`,
+          title: 'Set Target Size',
+          desc: 'Choose a preset or enter your desired file size.',
+          titleKey: 'hiw.step2',
+          descKey:  'hiw.step2desc',
+        },
+        {
+          step: '03',
+          icon: `<svg width="24" height="24" viewBox="0 0 24 24" fill="none"><path d="M12 16V8M12 16L9 13M12 16L15 13" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/><path d="M4 20H20" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>`,
+          title: 'Download',
+          desc: 'Get your compressed image instantly. Download individually or as a ZIP.',
+          titleKey: 'hiw.step3',
+          descKey:  'hiw.step3desc',
+        },
+      ].map(s => (
+        <div class="card" style="position: relative; overflow: hidden;">
+          <div style="display: flex; align-items: flex-start; gap: 16px;">
+            <div style="flex-shrink: 0; width: 40px; height: 40px; background-color: var(--color-hairline-soft); border-radius: 10px; display: flex; align-items: center; justify-content: center; color: var(--color-ink);" set:html={s.icon}></div>
+            <div>
+              <p class="eyebrow" style="margin: 0 0 6px;">{s.step}</p>
+              <h3 style="font-size: 15px; font-weight: 600; color: var(--color-ink); margin: 0 0 6px; letter-spacing: -0.2px;"><span data-i18n={s.titleKey}>{s.title}</span></h3>
+              <p style="font-size: 13px; color: var(--color-body); margin: 0; line-height: 20px;"><span data-i18n={s.descKey}>{s.desc}</span></p>
+            </div>
+          </div>
+        </div>
+      ))}
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════════════════
+     PRIVACY SECTION
+════════════════════════════════════════════════ -->
+<section
+  style="padding: 64px 0; border-top: 1px solid var(--color-hairline);"
+  aria-labelledby="privacy-heading"
+>
+  <div class="container-main">
+    <div style="max-width: 640px; margin: 0 auto; text-align: center;">
+      <div style="width: 48px; height: 48px; background-color: var(--color-hairline-soft); border-radius: 12px; display: flex; align-items: center; justify-content: center; margin: 0 auto 20px; color: var(--color-ink);">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+          <path d="M12 2L4 5.5V11C4 15.5 7.5 19.5 12 21C16.5 19.5 20 15.5 20 11V5.5L12 2Z" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/>
+          <path d="M9 12L11 14L15 10" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+      </div>
+      <h2
+        id="privacy-heading"
+        style="font-size: clamp(22px, 3vw, 28px); font-weight: 600; color: var(--color-ink); margin: 0 0 12px; letter-spacing: -0.5px;"
+      >
+        <span data-i18n="priv.heading">Your images never leave your device</span>
+      </h2>
+      <p style="font-size: 15px; color: var(--color-body); line-height: 24px; margin: 0;">
+        <span data-i18n="priv.body">All compression is performed directly in your browser using the Web Canvas API. Your images are never sent to any server. There are no tracking cookies, no data collection, and no account required.</span>
+      </p>
+    </div>
+  </div>
+</section>
+
+
+<!-- ═══════════════════════════════════════════════
+     JAVASCRIPT — Compression engine
+════════════════════════════════════════════════ -->
+<script>
+// ─── Types ───────────────────────────────────────
+interface CompressionResult {
+  file: File;
+  originalSize: number;
+  compressedSize: number;
+  compressedBlob: Blob;
+  compressedUrl: string;
+  originalUrl: string;
+  warning?: string;
+  outputMime: string;
+  outputExt: string;
+}
+
+// ─── State ───────────────────────────────────────
+let selectedFiles: File[] = [];
+let targetSizeKB: number | null = null;
+let results: CompressionResult[] = [];
+
+// ─── DOM refs ────────────────────────────────────
+const dropZone = document.getElementById('drop-zone') as HTMLDivElement;
+const fileInput = document.getElementById('file-input') as HTMLInputElement;
+const controlsSection = document.getElementById('controls-section') as HTMLDivElement;
+const processingSection = document.getElementById('processing-section') as HTMLDivElement;
+const resultsSection = document.getElementById('results-section') as HTMLDivElement;
+const resultsGrid = document.getElementById('results-grid') as HTMLDivElement;
+const errorArea = document.getElementById('error-area') as HTMLDivElement;
+const compressBtn = document.getElementById('compress-btn') as HTMLButtonElement;
+const clearBtn = document.getElementById('clear-btn') as HTMLButtonElement;
+const compressMoreBtn = document.getElementById('compress-more-btn') as HTMLButtonElement;
+const downloadAllBtn = document.getElementById('download-all-btn') as HTMLButtonElement;
+const fileCountBadge = document.getElementById('file-count-badge') as HTMLSpanElement;
+const selectedTargetDisplay = document.getElementById('selected-target-display') as HTMLDivElement;
+const selectedTargetText = document.getElementById('selected-target-text') as HTMLElement;
+const progressBar = document.getElementById('progress-bar') as HTMLDivElement;
+const progressText = document.getElementById('progress-text') as HTMLElement;
+const processingLabel = document.getElementById('processing-label') as HTMLElement;
+const customSizeInput = document.getElementById('custom-size-input') as HTMLInputElement;
+const customSizeUnit = document.getElementById('custom-size-unit') as HTMLSelectElement;
+const applyCustomBtn = document.getElementById('apply-custom-btn') as HTMLButtonElement;
+const summaryBar = document.getElementById('summary-bar') as HTMLDivElement;
+
+// ─── Drag & Drop ─────────────────────────────────
+dropZone.addEventListener('dragover', (e) => {
+  e.preventDefault();
+  dropZone.classList.add('dragover');
+});
+dropZone.addEventListener('dragleave', () => {
+  dropZone.classList.remove('dragover');
+});
+dropZone.addEventListener('drop', (e) => {
+  e.preventDefault();
+  dropZone.classList.remove('dragover');
+  if (e.dataTransfer?.files) handleFiles(Array.from(e.dataTransfer.files));
+});
+dropZone.addEventListener('keydown', (e) => {
+  if (e.key === 'Enter' || e.key === ' ') fileInput.click();
+});
+fileInput.addEventListener('change', () => {
+  if (fileInput.files) handleFiles(Array.from(fileInput.files));
+});
+
+// ─── File handling ───────────────────────────────
+const ALLOWED_TYPES = ['image/jpeg', 'image/jpg', 'image/png', 'image/webp'];
+const MAX_FILE_SIZE_MB = 50;
+
+function handleFiles(files: File[]) {
+  const valid: File[] = [];
+  const errors: string[] = [];
+
+  for (const f of files) {
+    if (!ALLOWED_TYPES.includes(f.type)) {
+      errors.push(((window as any).CMILang?.t('js.notSupported', { name: f.name }) || `"${f.name}" is not supported. Please use JPG, PNG, or WebP.`));
+      continue;
+    }
+    if (f.size > MAX_FILE_SIZE_MB * 1024 * 1024) {
+      errors.push(((window as any).CMILang?.t('js.tooLarge', { name: f.name }) || `"${f.name}" exceeds the 50 MB limit.`));
+      continue;
+    }
+    valid.push(f);
+  }
+
+  if (errors.length) showErrors(errors);
+  if (!valid.length) return;
+
+  // Merge with existing files (for "add more" flow)
+  const existingNames = new Set(selectedFiles.map(f => f.name + f.size));
+  const newFiles = valid.filter(f => !existingNames.has(f.name + f.size));
+  selectedFiles = [...selectedFiles, ...newFiles];
+
+  updateControlsUI();
+}
+
+function updateControlsUI() {
+  if (selectedFiles.length === 0) {
+    controlsSection.style.display = 'none';
+    return;
+  }
+  controlsSection.style.display = 'block';
+  const n = selectedFiles.length;
+  const cmiLang = (window as any).CMILang;
+  fileCountBadge.textContent = cmiLang
+    ? (n === 1 ? cmiLang.t('js.filesSelected', { n }) : cmiLang.t('js.filesSelectedPl', { n }))
+    : `${n} image${n > 1 ? 's' : ''} selected`;
+  updateCompressButton();
+
+  // Scroll to controls
+  controlsSection.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+}
+
+// ─── Preset pills ────────────────────────────────
+document.querySelectorAll('.preset-pill').forEach(btn => {
+  btn.addEventListener('click', () => {
+    // Deactivate all
+    document.querySelectorAll('.preset-pill').forEach(b => {
+      b.classList.remove('active');
+      b.setAttribute('aria-pressed', 'false');
+    });
+    // Activate clicked
+    btn.classList.add('active');
+    btn.setAttribute('aria-pressed', 'true');
+
+    const val = Number((btn as HTMLElement).dataset.value);
+    const label = (btn as HTMLElement).dataset.label || '';
+    targetSizeKB = val;
+
+    // Clear custom input
+    customSizeInput.value = '';
+
+    showSelectedTarget(label);
+    updateCompressButton();
+  });
+});
+
+// Custom size
+applyCustomBtn.addEventListener('click', applyCustomSize);
+customSizeInput.addEventListener('keydown', (e) => {
+  if (e.key === 'Enter') applyCustomSize();
+});
+
+function applyCustomSize() {
+  const val = parseFloat(customSizeInput.value);
+  if (isNaN(val) || val <= 0) {
+    showErrors([(window as any).CMILang?.t('js.invalidSize') || 'Please enter a valid target size (e.g. 75).']);
+    return;
+  }
+  const unit = customSizeUnit.value;
+  targetSizeKB = unit === 'mb' ? val * 1024 : val;
+  const label = unit === 'mb' ? `${val} MB` : `${val} KB`;
+
+  // Deactivate presets
+  document.querySelectorAll('.preset-pill').forEach(b => {
+    b.classList.remove('active');
+    b.setAttribute('aria-pressed', 'false');
+  });
+
+  showSelectedTarget(label);
+  updateCompressButton();
+}
+
+function showSelectedTarget(label: string) {
+  selectedTargetDisplay.style.display = 'block';
+  selectedTargetText.textContent = label;
+}
+
+function updateCompressButton() {
+  compressBtn.disabled = !(selectedFiles.length > 0 && targetSizeKB !== null);
+}
+
+// ─── Clear ───────────────────────────────────────
+clearBtn.addEventListener('click', resetAll);
+compressMoreBtn.addEventListener('click', () => {
+  // Don't clear results, just re-show upload UI for adding more
+  dropZone.scrollIntoView({ behavior: 'smooth', block: 'center' });
+  fileInput.click();
+});
+
+function resetAll() {
+  selectedFiles = [];
+  results = [];
+  targetSizeKB = null;
+  fileInput.value = '';
+  controlsSection.style.display = 'none';
+  processingSection.style.display = 'none';
+  resultsSection.style.display = 'none';
+  errorArea.style.display = 'none';
+  errorArea.innerHTML = '';
+  resultsGrid.innerHTML = '';
+  summaryBar.style.display = 'none';
+  downloadAllBtn.style.display = 'none';
+  document.querySelectorAll('.preset-pill').forEach(b => {
+    b.classList.remove('active');
+    b.setAttribute('aria-pressed', 'false');
+  });
+  selectedTargetDisplay.style.display = 'none';
+  customSizeInput.value = '';
+}
+
+// ─── Error display ───────────────────────────────
+function showErrors(msgs: string[]) {
+  errorArea.style.display = 'block';
+  errorArea.innerHTML = msgs.map(m => `
+    <div role="alert" style="
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      background-color: var(--color-error-bg, #fff5f5);
+      border: 1px solid var(--color-error-border, #fecaca);
+      border-radius: 8px;
+      padding: 12px 16px;
+      margin-bottom: 8px;
+      font-size: 13px;
+      color: var(--color-error-text, #7f1d1d);
+    ">
+      <svg width="16" height="16" viewBox="0 0 16 16" fill="none" style="flex-shrink:0;margin-top:1px;color:var(--color-error, #ee0000)" aria-hidden="true">
+        <circle cx="8" cy="8" r="7" stroke="currentColor" stroke-width="1.2"/>
+        <path d="M8 5V8.5M8 11H8.01" stroke="currentColor" stroke-width="1.2" stroke-linecap="round"/>
+      </svg>
+      ${m}
+    </div>
+  `).join('');
+
+  // Dark mode error styles are now handled via CSS variables in global.css
+}
+
+// ─── Format bytes ────────────────────────────────
+function formatBytes(bytes: number): string {
+  if (bytes < 1024) return `${bytes} B`;
+  if (bytes < 1024 * 1024) return `${(bytes / 1024).toFixed(1)} KB`;
+  return `${(bytes / (1024 * 1024)).toFixed(2)} MB`;
+}
+
+// ─── Canvas-based compression engine ─────────────
+
+function loadImage(file: File): Promise<HTMLImageElement> {
+  return new Promise((resolve, reject) => {
+    const url = URL.createObjectURL(file);
+    const img = new Image();
+    img.onload = () => { resolve(img); };
+    img.onerror = () => reject(new Error(`Failed to load ${file.name}`));
+    img.src = url;
+  });
+}
+
+function canvasToBlob(canvas: HTMLCanvasElement, mimeType: string, quality: number): Promise<Blob> {
+  return new Promise((resolve, reject) => {
+    canvas.toBlob((blob) => {
+      if (blob) resolve(blob);
+      else reject(new Error('Canvas toBlob failed'));
+    }, mimeType, quality);
+  });
+}
+
+async function compressJpegWebp(
+  img: HTMLImageElement,
+  targetBytes: number,
+  mimeType: string,
+): Promise<{ blob: Blob; quality?: number; warning?: string }> {
+  const MIN_QUALITY = 0.40;
+  const TOLERANCE = 0.05;
+
+  const testCanvas = async (scale: number, q: number) => {
+    const canvas = document.createElement('canvas');
+    canvas.width = Math.max(1, Math.round(img.naturalWidth * scale));
+    canvas.height = Math.max(1, Math.round(img.naturalHeight * scale));
+    const ctx = canvas.getContext('2d')!;
+    ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
+    return await canvasToBlob(canvas, mimeType, q);
+  };
+
+  const searchQuality = async (scale: number) => {
+    let lo = MIN_QUALITY;
+    let hi = 1.0;
+    let bestBlob: Blob | null = null;
+    
+    const minBlob = await testCanvas(scale, MIN_QUALITY);
+    if (minBlob.size > targetBytes) return { blob: minBlob, achievable: false };
+
+    const maxBlob = await testCanvas(scale, 1.0);
+    if (maxBlob.size <= targetBytes) return { blob: maxBlob, achievable: true };
+
+    for (let i = 0; i < 10; i++) {
+      const mid = (lo + hi) / 2;
+      const blob = await testCanvas(scale, mid);
+      if (Math.abs(blob.size / targetBytes - 1) < TOLERANCE) return { blob, achievable: true };
+      
+      if (blob.size > targetBytes) hi = mid;
+      else {
+        lo = mid;
+        bestBlob = blob;
+      }
+    }
+    return { blob: bestBlob || minBlob, achievable: true };
+  };
+
+  // 1. Try quality search at full scale
+  const fullScaleRes = await searchQuality(1.0);
+  if (fullScaleRes.achievable) return { blob: fullScaleRes.blob };
+
+  // 2. Need to scale down. Binary search scale between min limit and 1.0.
+  // Don't scale down so much that the image becomes a completely unrecognizable icon.
+  const minPossibleScale = Math.max(0.15, 150 / Math.max(img.naturalWidth, img.naturalHeight));
+  
+  const absoluteMinBlob = await testCanvas(minPossibleScale, MIN_QUALITY);
+  if (absoluteMinBlob.size > targetBytes) {
+    return {
+      blob: absoluteMinBlob,
+      warning: `Target size (${formatBytes(targetBytes)}) is too extreme. Halted at ${formatBytes(absoluteMinBlob.size)} to preserve basic image recognition.`
+    };
+  }
+
+  let scaleLo = minPossibleScale;
+  let scaleHi = 1.0;
+  let bestScale = minPossibleScale;
+
+  for (let i = 0; i < 8; i++) {
+    const scaleMid = (scaleLo + scaleHi) / 2;
+    const blob = await testCanvas(scaleMid, MIN_QUALITY);
+    if (blob.size <= targetBytes) {
+      scaleLo = scaleMid;
+      bestScale = scaleMid;
+    } else {
+      scaleHi = scaleMid;
+    }
+  }
+
+  // Try to optimize quality at the best scale
+  const finalRes = await searchQuality(bestScale);
+  return { blob: finalRes.blob };
+}
+
+async function compressPng(
+  img: HTMLImageElement,
+  targetBytes: number,
+): Promise<{ blob: Blob; warning?: string; outputMime: string; outputExt: string }> {
+  const canvas = document.createElement('canvas');
+  canvas.width = img.naturalWidth;
+  canvas.height = img.naturalHeight;
+  const ctx = canvas.getContext('2d')!;
+  ctx.drawImage(img, 0, 0);
+
+  // 1. Full size PNG check
+  const fullPng = await canvasToBlob(canvas, 'image/png', 1.0);
+  if (fullPng.size <= targetBytes) return { blob: fullPng, outputMime: 'image/png', outputExt: 'png' };
+
+  // 2. Try WebP as it offers massive compression benefits over PNG
+  const webpRes = await compressJpegWebp(img, targetBytes, 'image/webp');
+  
+  return { 
+    blob: webpRes.blob, 
+    outputMime: 'image/webp', 
+    outputExt: 'webp', 
+    warning: webpRes.warning 
+  };
+}
+
+async function compressFile(file: File, targetKB: number): Promise<CompressionResult> {
+  const targetBytes = targetKB * 1024;
+  const img = await loadImage(file);
+  const originalUrl = URL.createObjectURL(file);
+
+  let blob: Blob;
+  let warning: string | undefined;
+  let outputMime: string;
+  let outputExt: string;
+
+  if (file.type === 'image/png') {
+    const result = await compressPng(img, targetBytes);
+    blob = result.blob;
+    warning = result.warning;
+    outputMime = result.outputMime;
+    outputExt = result.outputExt;
+  } else {
+    // JPEG or WebP
+    outputMime = file.type === 'image/webp' ? 'image/webp' : 'image/jpeg';
+    outputExt = file.type === 'image/webp' ? 'webp' : 'jpg';
+    const result = await compressJpegWebp(img, targetBytes, outputMime);
+    blob = result.blob;
+    warning = result.warning;
+  }
+
+  URL.revokeObjectURL(img.src);
+
+  return {
+    file,
+    originalSize: file.size,
+    compressedSize: blob.size,
+    compressedBlob: blob,
+    compressedUrl: URL.createObjectURL(blob),
+    originalUrl,
+    warning,
+    outputMime,
+    outputExt,
+  };
+}
+
+// ─── Result card rendering ────────────────────────
+function renderResultCard(r: CompressionResult, index: number): HTMLElement {
+  const savingsPercent = Math.round((1 - r.compressedSize / r.originalSize) * 100);
+  const isSavings = savingsPercent > 0;
+  const baseName = r.file.name.replace(/\.[^/.]+$/, '');
+  const outName = `${baseName}-compressed.${r.outputExt}`;
+
+  const card = document.createElement('div');
+  card.className = 'card';
+  card.style.cssText = 'padding: 0; overflow: hidden;';
+  card.setAttribute('aria-label', `Result for ${r.file.name}`);
+
+  card.innerHTML = `
+    <!-- Before / After preview -->
+    <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 1px; background-color: var(--color-hairline);">
+      <div style="background-color: var(--color-elevated); padding: 12px; display: flex; flex-direction: column; gap: 6px;">
+        <p style="font-family: var(--font-mono); font-size: 10px; letter-spacing: 0.05em; text-transform: uppercase; color: var(--color-mute); margin: 0;">${(window as any).CMILang?.t('card.original') || 'Original'}</p>
+        <img
+          src="${r.originalUrl}"
+          alt="Original image: ${r.file.name}"
+          class="img-thumb"
+          loading="lazy"
+        />
+        <p style="font-size: 12px; color: var(--color-body); margin: 0;">${formatBytes(r.originalSize)}</p>
+      </div>
+      <div style="background-color: var(--color-elevated); padding: 12px; display: flex; flex-direction: column; gap: 6px;">
+        <p style="font-family: var(--font-mono); font-size: 10px; letter-spacing: 0.05em; text-transform: uppercase; color: var(--color-mute); margin: 0;">${(window as any).CMILang?.t('card.compressed') || 'Compressed'}</p>
+        <img
+          src="${r.compressedUrl}"
+          alt="Compressed image: ${r.file.name}"
+          class="img-thumb"
+          loading="lazy"
+        />
+        <p style="font-size: 12px; color: var(--color-body); margin: 0;">
+          ${formatBytes(r.compressedSize)}
+          ${isSavings
+            ? `<span class="badge-success" style="margin-left: 6px;">-${savingsPercent}%</span>`
+            : `<span class="badge-warning" style="margin-left: 6px;">+${Math.abs(savingsPercent)}%</span>`
+          }
+        </p>
+      </div>
+    </div>
+
+    <!-- File info + download -->
+    <div style="padding: 14px 16px; display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap;">
+      <div style="min-width: 0; flex: 1;">
+        <p style="font-size: 13px; font-weight: 500; color: var(--color-ink); margin: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;" title="${r.file.name}">
+          ${r.file.name}
+        </p>
+        ${r.outputExt !== r.file.name.split('.').pop()
+          ? `<p style="font-size: 11px; color: var(--color-mute); margin: 2px 0 0;">${(window as any).CMILang?.t('js.savedAs', { ext: r.outputExt }) || `Saved as .${r.outputExt} for better compression`}</p>`
+          : ''
+        }
+        ${r.warning
+          ? `<p style="font-size: 11px; color: var(--color-warning); margin: 4px 0 0; line-height: 16px;">${r.warning}</p>`
+          : ''
+        }
+      </div>
+      <button
+        class="btn-sm-primary download-btn"
+        style="white-space: nowrap; flex-shrink: 0;"
+        aria-label="Download compressed ${r.file.name}"
+      >
+        <svg width="12" height="12" viewBox="0 0 12 12" fill="none" aria-hidden="true">
+          <path d="M6 1V8M6 8L3.5 5.5M6 8L8.5 5.5" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/>
+          <path d="M1 10.5H11" stroke="currentColor" stroke-width="1.2" stroke-linecap="round"/>
+        </svg>
+        ${(window as any).CMILang?.t('card.download') || 'Download'}
+      </button>
+    </div>
+  `;
+
+  // Enforce correct filename with programmatic download
+  const downloadBtn = card.querySelector('.download-btn') as HTMLButtonElement;
+  downloadBtn.addEventListener('click', () => {
+    const a = document.createElement('a');
+    a.href = r.compressedUrl;
+    a.download = outName;
+    document.body.appendChild(a);
+    a.click();
+    document.body.removeChild(a);
+  });
+
+  return card;
+}
+
+// ─── Main compress handler ────────────────────────
+compressBtn.addEventListener('click', async () => {
+  if (!selectedFiles.length || targetSizeKB === null) return;
+
+  // Clear previous results
+  resultsGrid.innerHTML = '';
+  errorArea.style.display = 'none';
+  errorArea.innerHTML = '';
+  results = [];
+
+  // Show processing
+  controlsSection.style.display = 'none';
+  processingSection.style.display = 'block';
+  resultsSection.style.display = 'none';
+  processingSection.scrollIntoView({ behavior: 'smooth', block: 'center' });
+
+  const total = selectedFiles.length;
+  const errors: string[] = [];
+
+  for (let i = 0; i < total; i++) {
+    const file = selectedFiles[i];
+    processingLabel.textContent = (window as any).CMILang?.t('js.compressing', { name: file.name }) || `Compressing ${file.name}…`;
+
+    const pct = Math.round(((i) / total) * 100);
+    progressBar.style.width = `${pct}%`;
+    progressText.textContent = (window as any).CMILang?.t('js.progressOf', { current: i + 1, total }) || `${i + 1} of ${total}`;
+
+    try {
+      const result = await compressFile(file, targetSizeKB);
+      results.push(result);
+    } catch (err: any) {
+      errors.push((window as any).CMILang?.t('js.compressFailed', { name: file.name, error: err?.message || 'Unknown error' }) || `Failed to compress "${file.name}": ${err?.message || 'Unknown error'}`);
+    }
+  }
+
+  progressBar.style.width = '100%';
+  progressText.textContent = (window as any).CMILang?.t('js.progressOf', { current: total, total }) || `${total} of ${total}`;
+
+  // Small delay for visual feedback
+  await new Promise(r => setTimeout(r, 300));
+
+  processingSection.style.display = 'none';
+
+  // Render results
+  if (results.length > 0) {
+    results.forEach((r, i) => {
+      resultsGrid.appendChild(renderResultCard(r, i));
+    });
+
+    // Update summary stats
+    const totalOrig = results.reduce((a, r) => a + r.originalSize, 0);
+    const totalComp = results.reduce((a, r) => a + r.compressedSize, 0);
+    const savedPct = Math.round((1 - totalComp / totalOrig) * 100);
+
+    document.getElementById('stat-count')!.textContent = String(results.length);
+    document.getElementById('stat-original')!.textContent = formatBytes(totalOrig);
+    document.getElementById('stat-compressed')!.textContent = formatBytes(totalComp);
+    const statSaved = document.getElementById('stat-saved')!;
+    statSaved.textContent = savedPct > 0 ? `${savedPct}%` : `+${Math.abs(savedPct)}%`;
+    statSaved.style.color = savedPct > 0 ? 'var(--color-success)' : 'var(--color-error)';
+
+    summaryBar.style.display = 'block';
+    resultsSection.style.display = 'block';
+
+    // Show Download All if multiple results
+    if (results.length > 1) {
+      downloadAllBtn.style.display = 'flex';
+    }
+
+    resultsSection.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  }
+
+  if (errors.length) {
+    showErrors(errors);
+  }
+
+  // Re-show controls for adding more
+  controlsSection.style.display = 'block';
+});
+
+// ─── Download All (JSZip) ─────────────────────────
+downloadAllBtn.addEventListener('click', async () => {
+  if (!results.length) return;
+
+  downloadAllBtn.disabled = true;
+  downloadAllBtn.textContent = (window as any).CMILang?.t('js.preparingZip') || 'Preparing ZIP…';
+
+  try {
+    // Dynamically import JSZip
+    const { default: JSZip } = await import('jszip');
+    const zip = new JSZip();
+
+    for (const r of results) {
+      const baseName = r.file.name.replace(/\.[^/.]+$/, '');
+      const fileName = `${baseName}-compressed.${r.outputExt}`;
+      zip.file(fileName, r.compressedBlob);
+    }
+
+    const blob = await zip.generateAsync({ type: 'blob' });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement('a');
+    a.href = url;
+    a.download = 'compressed-images.zip';
+    document.body.appendChild(a);
+    a.click();
+    document.body.removeChild(a);
+    URL.revokeObjectURL(url);
+  } catch (err) {
+    showErrors([(window as any).CMILang?.t('js.zipFailed') || 'Failed to create ZIP file. Please download images individually.']);
+  } finally {
+    downloadAllBtn.disabled = false;
+    downloadAllBtn.innerHTML = `
+      <svg width="14" height="14" viewBox="0 0 14 14" fill="none" aria-hidden="true">
+        <path d="M7 1V10M7 10L4 7M7 10L10 7" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/>
+        <path d="M1 12H13" stroke="currentColor" stroke-width="1.2" stroke-linecap="round"/>
+      </svg>
+      ${(window as any).CMILang?.t('results.downloadAll') || 'Download All (.zip)'}
+    `;
+  }
+});
+</script>

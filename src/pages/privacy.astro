@@ -1,0 +1,79 @@
+---
+import Layout from '../layouts/Layout.astro';
+import Header from '../components/Header.astro';
+import Footer from '../components/Footer.astro';
+
+const sections = [
+  { hKey: 'priv.page.h1', pKey: 'priv.page.p1',
+    h: 'No image uploads',
+    p: 'CompressMyImg compresses images entirely within your browser using the HTML5 Canvas API. Your images are never sent to any server. They never leave your device.',
+  },
+  { hKey: 'priv.page.h2', pKey: 'priv.page.p2',
+    h: 'No accounts or personal data',
+    p: 'We do not ask you to create an account, provide an email address, or share any personal information. There is no login, no registration, and no profile stored anywhere.',
+  },
+  { hKey: 'priv.page.h3', pKey: 'priv.page.p3',
+    h: 'Local storage',
+    p: "We store only your chosen light/dark theme preference and language preference in your browser's localStorage. No cookies are set.",
+  },
+  { hKey: 'priv.page.h4', pKey: 'priv.page.p4',
+    h: 'Analytics',
+    p: 'We may use privacy-respecting, anonymous analytics (such as page-view counts) to understand how the tool is used. No personally identifiable information is collected or stored.',
+  },
+  { hKey: 'priv.page.h5', pKey: 'priv.page.p5',
+    h: 'Third-party services',
+    p: 'The site loads fonts from Google Fonts. Google may process your IP address when fonts are requested. No other third-party scripts are loaded.',
+  },
+  { hKey: 'priv.page.h6', pKey: 'priv.page.p6',
+    h: 'Contact',
+    p: 'If you have any privacy-related questions, please reach out via the contact information on our website.',
+  },
+];
+---
+
+<Layout
+  title="Privacy Policy — CompressMyImg"
+  description="CompressMyImg privacy policy. We don't collect, store, or upload your images. All processing happens locally in your browser."
+  canonical="https://compressmyimg.com/privacy"
+>
+  <Header />
+  <main id="main-content">
+    <section style="padding: 80px 0 96px;">
+      <div class="container-main" style="max-width: 680px;">
+        <p class="eyebrow" style="margin: 0 0 16px; letter-spacing: 0.08em;">
+          <span data-i18n="priv.page.eyebrow">Privacy Policy</span>
+        </p>
+        <h1
+          style="
+            font-family: var(--font-sans);
+            font-size: clamp(28px, 4vw, 44px);
+            font-weight: 600;
+            line-height: 1.1;
+            letter-spacing: -0.03em;
+            color: var(--color-ink);
+            margin: 0 0 8px;
+          "
+        >
+          <span data-i18n="priv.page.heading">Your privacy, by design</span>
+        </h1>
+        <p class="eyebrow" style="margin: 0 0 40px; text-transform: none; font-size: 13px; letter-spacing: 0;">
+          Last updated: September 2026
+        </p>
+
+        <div style="font-size: 14px; line-height: 24px; color: var(--color-body); display: flex; flex-direction: column; gap: 32px;">
+          {sections.map(s => (
+            <div>
+              <h2 style="font-size: 16px; font-weight: 600; color: var(--color-ink); margin: 0 0 8px;">
+                <span data-i18n={s.hKey}>{s.h}</span>
+              </h2>
+              <p style="margin: 0;">
+                <span data-i18n={s.pKey}>{s.p}</span>
+              </p>
+            </div>
+          ))}
+        </div>
+      </div>
+    </section>
+  </main>
+  <Footer />
+</Layout>

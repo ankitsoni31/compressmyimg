@@ -1,0 +1,95 @@
+---
+import Layout from '../layouts/Layout.astro';
+import Header from '../components/Header.astro';
+import Footer from '../components/Footer.astro';
+
+const steps = [
+  {
+    step: '01',
+    titleKey: 'hiw.page.s1title',
+    bodyKey:  'hiw.page.s1body',
+    title: 'Pick your image',
+    body: 'Drag and drop or click to select a JPG, PNG, or WebP image from your device. The file never leaves your browser.',
+  },
+  {
+    step: '02',
+    titleKey: 'hiw.page.s2title',
+    bodyKey:  'hiw.page.s2body',
+    title: 'Set a target size',
+    body: 'Choose a preset (50 KB, 100 KB, 500 KB, 1 MB) or enter any custom target in kilobytes.',
+  },
+  {
+    step: '03',
+    titleKey: 'hiw.page.s3title',
+    bodyKey:  'hiw.page.s3body',
+    title: 'Binary-search compression',
+    body: 'The tool iteratively encodes your image at different quality levels, homing in on the quality that produces a file as close as possible to your target — without going over.',
+  },
+  {
+    step: '04',
+    titleKey: 'hiw.page.s4title',
+    bodyKey:  'hiw.page.s4body',
+    title: 'Download instantly',
+    body: 'Once done, preview the compressed image and download it with a single click. No watermarks, no sign-up.',
+  },
+];
+---
+
+<Layout
+  title="How It Works — CompressMyImg"
+  description="Learn how CompressMyImg compresses your images to any target file size, entirely in your browser — no uploads, no servers."
+  canonical="https://compressmyimg.com/how-it-works"
+>
+  <Header />
+  <main id="main-content">
+    <section style="padding: 80px 0 96px;">
+      <div class="container-main" style="max-width: 720px;">
+        <p class="eyebrow" style="margin: 0 0 16px; letter-spacing: 0.08em;"><span data-i18n="hiw.page.eyebrow">How It Works</span></p>
+        <h1
+          style="
+            font-family: var(--font-sans);
+            font-size: clamp(28px, 4vw, 44px);
+            font-weight: 600;
+            line-height: 1.1;
+            letter-spacing: -0.03em;
+            color: var(--color-ink);
+            margin: 0 0 20px;
+          "
+        >
+          <span data-i18n="hiw.page.heading">Browser-native image compression</span>
+        </h1>
+        <p style="font-size: 16px; line-height: 26px; color: var(--color-body); margin: 0 0 48px;">
+          <span data-i18n="hiw.page.intro">CompressMyImg runs entirely in your browser using the Canvas API and a binary-search algorithm to hit your exact target file size — no server uploads, no accounts required.</span>
+        </p>
+
+        <ol style="list-style: none; padding: 0; margin: 0; display: flex; flex-direction: column; gap: 32px;">
+          {steps.map(item => (
+            <li style="display: flex; gap: 20px; align-items: flex-start;">
+              <span
+                style="
+                  font-family: var(--font-mono);
+                  font-size: 12px;
+                  font-weight: 500;
+                  color: var(--color-mute);
+                  letter-spacing: 0.06em;
+                  padding-top: 4px;
+                  flex-shrink: 0;
+                  min-width: 24px;
+                "
+              >{item.step}</span>
+              <div>
+                <p style="font-size: 15px; font-weight: 600; color: var(--color-ink); margin: 0 0 4px;">
+                  <span data-i18n={item.titleKey}>{item.title}</span>
+                </p>
+                <p style="font-size: 14px; line-height: 22px; color: var(--color-body); margin: 0;">
+                  <span data-i18n={item.bodyKey}>{item.body}</span>
+                </p>
+              </div>
+            </li>
+          ))}
+        </ol>
+      </div>
+    </section>
+  </main>
+  <Footer />
+</Layout>

@@ -1,0 +1,95 @@
+---
+import Layout from '../layouts/Layout.astro';
+import Header from '../components/Header.astro';
+import Footer from '../components/Footer.astro';
+
+const faqs = [
+  { q: "How to compress an image?", a: "To compress an image, upload your photo to our tool, select a target size or enter a custom value in kilobytes, and click the compress button. Your optimized file will be ready to download instantly." },
+  { q: "How to compress image size?", a: "You can compress image size by specifying the exact file size you want to achieve. Our tool automatically adjusts the compression settings to reduce your photo's footprint while maintaining the highest possible quality." },
+  { q: "How to compress an image without losing quality?", a: "Our algorithm carefully strips unnecessary metadata and optimizes visual data to compress your image without losing quality. This ensures the visual difference between the original and compressed image remains virtually undetectable." },
+  { q: "How to compress image online?", a: "To compress image online, simply drag and drop your files into our browser-based tool. All processing happens locally on your device, ensuring complete privacy without needing to upload photos to a remote server." },
+  { q: "Can I compress an image to 50KB?", a: "Yes, you can easily compress an image to 50KB. Just upload your file and select the 50KB preset button. This is perfect for online applications and digital signature uploads that have strict size limits." },
+  { q: "Can I compress an image to 200KB?", a: "Absolutely. You can compress an image to 200KB by clicking the 200KB preset option. This target size provides an excellent balance of high visual quality and a small file footprint for standard document sharing." },
+  { q: "Can I compress an image to 1MB?", a: "Yes, you can compress an image to 1MB. Simply enter 1000 into the custom size field or select the 1MB preset. This is ideal for reducing the size of high-resolution photos before emailing them." },
+  { q: "How to compress image for a website?", a: "To compress image for a website, upload your assets and reduce them to an optimized size, typically under 200KB. This drastically improves your website's loading speed and helps boost your search engine rankings." },
+  { q: "How to compress an image on iPhone?", a: "You can compress an image on iPhone by opening our site in Safari or Chrome, tapping the upload area to choose a photo from your camera roll, and selecting your target size. No app download is necessary." },
+  { q: "Can I compress multiple images at once?", a: "Yes, you can compress multiple images at once by dragging up to 50 files into the upload zone. You can set the same target size for all of them and download the final results as a single ZIP archive." },
+  { q: "Is there a free image compressor?", a: "CompressMyImg is a completely free image compressor. We do not charge fees, require premium subscriptions, or add watermarks to your optimized photos, allowing you to compress as many files as you need." },
+  { q: "Which image formats can I compress?", a: "You can compress JPG, JPEG, PNG, and WebP images. Our tool natively supports all these standard web formats and outputs highly optimized JPEG files to achieve the smallest possible file sizes." },
+  { q: "How can I compress my image?", a: "You can compress your image directly in your web browser using our tool. Just select your picture, decide how small you want the file to be, and hit the compress button for immediate results." },
+  { q: "Is it good to compress images?", a: "Yes, it is very good to compress images. Compression saves valuable storage space on your device, uses less mobile data when sharing files, and ensures photos upload quickly to websites and online forms." },
+  { q: "What is the best image compressor?", a: "The best image compressor allows you to target an exact file size, processes images privately without server uploads, and is completely free to use. CompressMyImg provides all these features directly in your browser." }
+];
+
+const schema = {
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": faqs.map(faq => ({
+    "@type": "Question",
+    "name": faq.q,
+    "acceptedAnswer": {
+      "@type": "Answer",
+      "text": faq.a
+    }
+  }))
+};
+---
+
+<Layout
+  title="FAQ — CompressMyImg"
+  description="Frequently asked questions about CompressMyImg — browser-based image compression to any target file size."
+  canonical="https://compressmyimg.com/faq"
+>
+  <Header />
+  <main id="main-content">
+    <section style="padding: 80px 0 96px;">
+      <div class="container-main" style="max-width: 680px;">
+        <p class="eyebrow" style="margin: 0 0 16px; letter-spacing: 0.08em;"><span data-i18n="faq.eyebrow">FAQ</span></p>
+        <h1
+          style="
+            font-family: var(--font-sans);
+            font-size: clamp(28px, 4vw, 44px);
+            font-weight: 600;
+            line-height: 1.1;
+            letter-spacing: -0.03em;
+            color: var(--color-ink);
+            margin: 0 0 48px;
+          "
+        >
+          <span data-i18n="faq.heading">Frequently asked questions</span>
+        </h1>
+
+        <div style="display: flex; flex-direction: column; gap: 0;">
+          {faqs.map((item, i) => (
+            <details
+              style={`border-top: 1px solid var(--color-hairline); padding: 20px 0;${i === faqs.length - 1 ? ' border-bottom: 1px solid var(--color-hairline);' : ''}`}
+            >
+              <summary
+                style="
+                  font-size: 15px;
+                  font-weight: 600;
+                  color: var(--color-ink);
+                  cursor: pointer;
+                  list-style: none;
+                  display: flex;
+                  justify-content: space-between;
+                  align-items: center;
+                  gap: 16px;
+                  user-select: none;
+                "
+              >
+                <span data-i18n={`faq.new.q${i}`}>{item.q}</span>
+                <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true" style="flex-shrink: 0; color: var(--color-mute);">
+                  <path d="M4 6L8 10L12 6" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
+              </summary>
+              <p style="font-size: 14px; line-height: 22px; color: var(--color-body); margin: 12px 0 0;"><span data-i18n-html={`faq.new.a${i}`}>{item.a}</span></p>
+            </details>
+          ))}
+        </div>
+      </div>
+    </section>
+  </main>
+  <script type="application/ld+json" id="faq-schema" set:html={JSON.stringify(schema)} />
+  <Footer />
+</Layout>

@@ -1,0 +1,63 @@
+---
+import Layout from '../layouts/Layout.astro';
+import Header from '../components/Header.astro';
+import Footer from '../components/Footer.astro';
+
+const sections = [
+  {
+    h: 'Who We Are',
+    p: 'CompressMyImg is a dedicated platform built by a team of web performance enthusiasts. We believe that image compression should be fast, completely private, and highly accessible without any complicated software or sign-up requirements.',
+  },
+  {
+    h: 'Our Mission',
+    p: 'Our mission is to provide an ultra-fast, client-side image compression tool that helps users reduce file sizes without sacrificing quality. By leveraging your device’s processing power, we ensure that your photos never leave your device.',
+  },
+];
+---
+
+<Layout
+  title="About Us — CompressMyImg"
+  description="Learn about CompressMyImg and our mission to provide fast, private image compression directly in your browser."
+  canonical="https://compressmyimg.com/about"
+>
+  <Header />
+  <main id="main-content">
+    <section style="padding: 80px 0 96px;">
+      <div class="container-main" style="max-width: 680px;">
+        <p class="eyebrow" style="margin: 0 0 16px; letter-spacing: 0.08em;">
+          Company
+        </p>
+        <h1
+          style="
+            font-family: var(--font-sans);
+            font-size: clamp(28px, 4vw, 44px);
+            font-weight: 600;
+            line-height: 1.1;
+            letter-spacing: -0.03em;
+            color: var(--color-ink);
+            margin: 0 0 8px;
+          "
+        >
+          About Us
+        </h1>
+        <p class="eyebrow" style="margin: 0 0 40px; text-transform: none; font-size: 13px; letter-spacing: 0;">
+          Making web performance accessible
+        </p>
+
+        <div style="font-size: 14px; line-height: 24px; color: var(--color-body); display: flex; flex-direction: column; gap: 32px;">
+          {sections.map(s => (
+            <div>
+              <h2 style="font-size: 16px; font-weight: 600; color: var(--color-ink); margin: 0 0 8px;">
+                {s.h}
+              </h2>
+              <p style="margin: 0;">
+                {s.p}
+              </p>
+            </div>
+          ))}
+        </div>
+      </div>
+    </section>
+  </main>
+  <Footer />
+</Layout>

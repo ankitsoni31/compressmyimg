@@ -1,0 +1,71 @@
+---
+import Layout from '../layouts/Layout.astro';
+import Header from '../components/Header.astro';
+import Footer from '../components/Footer.astro';
+
+const sections = [
+  {
+    h: '1. Acceptance of Terms',
+    p: 'By accessing and using CompressMyImg ("the Website", "the Service"), you accept and agree to be bound by the terms and provision of this agreement. If you do not agree to abide by the above, please do not use this service.',
+  },
+  {
+    h: '2. Use License',
+    p: 'CompressMyImg grants you a non-exclusive, non-transferable, revocable license to access and use our website and services strictly in accordance with these Terms of Service. You may use our free image compression tool for both personal and commercial purposes.',
+  },
+  {
+    h: '3. Data Privacy',
+    p: 'We do not upload, store, or process your images on our servers. All compression happens locally in your browser. For more information, please review our Privacy Policy.',
+  },
+  {
+    h: '4. Disclaimer',
+    p: 'The materials on CompressMyImg are provided on an \'as is\' basis. CompressMyImg makes no warranties, expressed or implied, and hereby disclaims and negates all other warranties including, without limitation, implied warranties or conditions of merchantability, fitness for a particular purpose, or non-infringement of intellectual property or other violation of rights.',
+  },
+];
+---
+
+<Layout
+  title="Terms & Conditions — CompressMyImg"
+  description="Terms and conditions for using CompressMyImg, a free online image compression tool."
+  canonical="https://compressmyimg.com/terms"
+>
+  <Header />
+  <main id="main-content">
+    <section style="padding: 80px 0 96px;">
+      <div class="container-main" style="max-width: 680px;">
+        <p class="eyebrow" style="margin: 0 0 16px; letter-spacing: 0.08em;">
+          Legal
+        </p>
+        <h1
+          style="
+            font-family: var(--font-sans);
+            font-size: clamp(28px, 4vw, 44px);
+            font-weight: 600;
+            line-height: 1.1;
+            letter-spacing: -0.03em;
+            color: var(--color-ink);
+            margin: 0 0 8px;
+          "
+        >
+          Terms & Conditions
+        </h1>
+        <p class="eyebrow" style="margin: 0 0 40px; text-transform: none; font-size: 13px; letter-spacing: 0;">
+          Last updated: September 2026
+        </p>
+
+        <div style="font-size: 14px; line-height: 24px; color: var(--color-body); display: flex; flex-direction: column; gap: 32px;">
+          {sections.map(s => (
+            <div>
+              <h2 style="font-size: 16px; font-weight: 600; color: var(--color-ink); margin: 0 0 8px;">
+                {s.h}
+              </h2>
+              <p style="margin: 0;">
+                {s.p}
+              </p>
+            </div>
+          ))}
+        </div>
+      </div>
+    </section>
+  </main>
+  <Footer />
+</Layout>

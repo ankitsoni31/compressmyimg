@@ -1,0 +1,549 @@
+@import "tailwindcss";
+
+/* ─────────────────────────────────────────────
+   DESIGN TOKENS — based on DESIGN.md (Geist/Vercel system)
+───────────────────────────────────────────── */
+@theme {
+  /* Typography */
+  --font-sans: "Geist", "Inter", Arial, sans-serif;
+  --font-mono: "Geist Mono", "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+
+  /* Colors — Light mode defaults */
+  --color-ink: #171717;
+  --color-body: #4d4d4d;
+  --color-mute: #8f8f8f;
+  --color-faint: #a1a1a1;
+  --color-hairline: #ebebeb;
+  --color-hairline-soft: #f2f2f2;
+  --color-canvas: #fafafa;
+  --color-elevated: #ffffff;
+  --color-link: #0070f3;
+  --color-link-deep: #0761d1;
+  --color-error: #ee0000;
+  --color-error-deep: #c50000;
+  --color-warning: #f5a623;
+  --color-warning-soft: #ffefcf;
+  --color-success: #0070f3;
+
+  /* Gradient accent stops */
+  --color-grad-cyan: #50e3c2;
+  --color-grad-blue: #007cf0;
+  --color-grad-violet: #7928ca;
+  --color-grad-pink: #ff0080;
+  --color-grad-amber: #f9cb28;
+
+  /* Border radius */
+  --radius-sm: 6px;
+  --radius-md: 12px;
+  --radius-lg: 16px;
+  --radius-pill: 100px;
+  --radius-full: 9999px;
+
+  /* Spacing */
+  --spacing-xxs: 4px;
+  --spacing-xs: 8px;
+  --spacing-sm: 12px;
+  --spacing-md: 16px;
+  --spacing-lg: 24px;
+  --spacing-xl: 32px;
+  --spacing-2xl: 40px;
+  --spacing-3xl: 64px;
+  --spacing-4xl: 96px;
+  --spacing-section: 128px;
+}
+
+/* ─────────────────────────────────────────────
+   DARK MODE OVERRIDES — [data-theme="dark"]
+───────────────────────────────────────────── */
+[data-theme="dark"] {
+  /* Text ladder — all stepped up for legibility on dark surfaces */
+  --color-ink: #f0f0f0;          /* primary headings, key labels */
+  --color-body: #b8b8b8;         /* body copy, nav text */
+  --color-mute: #888888;         /* secondary labels, eyebrows */
+  --color-faint: #666666;        /* placeholders, disabled */
+
+  /* Surfaces */
+  --color-canvas: #0a0a0a;       /* page background */
+  --color-elevated: #1a1a1a;     /* card / input / button surfaces */
+
+  /* Borders — visible but not harsh */
+  --color-hairline: #333333;
+  --color-hairline-soft: #242424;
+
+  /* Accent */
+  --color-link: #5aabff;
+  --color-link-deep: #7abeff;
+
+  /* Semantic */
+  --color-warning-soft: #2a1e00;
+  --color-success: #5aaeff;
+  --color-error: #ee0000;
+  --color-error-bg: rgba(238, 0, 0, 0.08);
+  --color-error-border: rgba(238, 0, 0, 0.25);
+  --color-error-text: #fca5a5;
+
+  /* Dark-mode button colours (ink-as-bg swaps to explicit white/dark) */
+  --color-btn-primary-bg: #ffffff;
+  --color-btn-primary-text: #111111;
+  --color-btn-primary-hover-bg: #e8e8e8;
+}
+
+/* ─────────────────────────────────────────────
+   BASE STYLES
+───────────────────────────────────────────── */
+*, *::before, *::after {
+  box-sizing: border-box;
+}
+
+html {
+  font-family: var(--font-sans);
+  background-color: var(--color-canvas);
+  color: var(--color-ink);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  background-color: var(--color-canvas);
+  color: var(--color-ink);
+  font-size: 14px;
+  line-height: 20px;
+  min-height: 100vh;
+  transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+/* ─────────────────────────────────────────────
+   COMPONENT CLASSES
+───────────────────────────────────────────── */
+
+/* Marketing pill CTA — black pill (light) / white pill (dark) */
+@layer components {
+  .btn-primary {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    background-color: #171717;
+    color: #ffffff;
+    font-family: var(--font-sans);
+    font-size: 16px;
+    font-weight: 500;
+    line-height: 20px;
+    padding: 10px 20px;
+    border-radius: var(--radius-pill);
+    border: none;
+    cursor: pointer;
+    text-decoration: none;
+    transition: background-color 0.15s ease, transform 0.1s ease;
+  }
+  .btn-primary:hover {
+    background-color: #2a2a2a;
+  }
+  .btn-primary:active {
+    transform: scale(0.98);
+  }
+  .btn-primary:disabled {
+    opacity: 0.35;
+    cursor: not-allowed;
+    transform: none;
+  }
+
+  /* Secondary pill */
+  .btn-secondary {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    background-color: var(--color-elevated);
+    color: var(--color-ink);
+    font-family: var(--font-sans);
+    font-size: 16px;
+    font-weight: 500;
+    line-height: 20px;
+    padding: 10px 20px;
+    border-radius: var(--radius-pill);
+    border: 1px solid var(--color-hairline);
+    cursor: pointer;
+    text-decoration: none;
+    transition: background-color 0.15s ease, border-color 0.15s ease;
+  }
+  .btn-secondary:hover {
+    background-color: var(--color-hairline-soft);
+  }
+
+  /* App/nav square button */
+  .btn-sm {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    background-color: var(--color-elevated);
+    color: var(--color-ink);
+    font-family: var(--font-sans);
+    font-size: 14px;
+    font-weight: 500;
+    line-height: 20px;
+    padding: 6px 12px;
+    border-radius: var(--radius-sm);
+    border: 1px solid var(--color-hairline);
+    cursor: pointer;
+    text-decoration: none;
+    transition: background-color 0.15s ease, border-color 0.15s ease;
+  }
+  .btn-sm:hover {
+    background-color: var(--color-hairline-soft);
+    border-color: var(--color-body);
+  }
+
+  /* Primary sm — dark square (light) / white square (dark) */
+  .btn-sm-primary {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    background-color: #171717;
+    color: #ffffff;
+    font-family: var(--font-sans);
+    font-size: 14px;
+    font-weight: 500;
+    line-height: 20px;
+    padding: 6px 12px;
+    border-radius: var(--radius-sm);
+    border: none;
+    cursor: pointer;
+    text-decoration: none;
+    transition: background-color 0.15s ease;
+  }
+  .btn-sm-primary:hover {
+    background-color: #2a2a2a;
+  }
+
+  /* Hairline card */
+  .card {
+    background-color: var(--color-elevated);
+    border: 1px solid var(--color-hairline);
+    border-radius: var(--radius-md);
+    padding: 24px;
+  }
+
+  /* Floating card — with subtle shadow */
+  .card-elevated {
+    background-color: var(--color-elevated);
+    border: 1px solid var(--color-hairline);
+    border-radius: var(--radius-md);
+    padding: 24px;
+    box-shadow: 0px 1px 1px rgba(0,0,0,0.04), 0px 2px 2px rgba(0,0,0,0.03);
+  }
+
+  /* Text input */
+  .input-field {
+    background-color: var(--color-elevated);
+    color: var(--color-ink);
+    border: 1px solid var(--color-hairline);
+    border-radius: var(--radius-sm);
+    font-family: var(--font-sans);
+    font-size: 14px;
+    line-height: 20px;
+    padding: 8px 12px;
+    outline: none;
+    width: 100%;
+    transition: border-color 0.15s ease;
+  }
+  .input-field:focus {
+    border-color: var(--color-ink);
+  }
+  .input-field::placeholder {
+    color: var(--color-faint);
+  }
+
+  /* Mono eyebrow label */
+  .eyebrow {
+    font-family: var(--font-mono);
+    font-size: 12px;
+    font-weight: 500;
+    line-height: 16px;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+    color: var(--color-mute);
+  }
+
+  /* Container */
+  .container-main {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 24px;
+  }
+}
+
+/* ─────────────────────────────────────────────
+   HERO MESH GRADIENT
+───────────────────────────────────────────── */
+.hero-mesh {
+  background-image:
+    radial-gradient(ellipse 80% 60% at 20% 40%, rgba(0, 124, 240, 0.12) 0%, transparent 60%),
+    radial-gradient(ellipse 60% 50% at 80% 20%, rgba(121, 40, 202, 0.10) 0%, transparent 55%),
+    radial-gradient(ellipse 70% 60% at 60% 80%, rgba(255, 0, 128, 0.07) 0%, transparent 55%),
+    radial-gradient(ellipse 50% 40% at 10% 80%, rgba(80, 227, 194, 0.09) 0%, transparent 50%),
+    radial-gradient(ellipse 40% 30% at 90% 90%, rgba(249, 203, 40, 0.06) 0%, transparent 50%);
+}
+
+[data-theme="dark"] .hero-mesh {
+  background-image:
+    radial-gradient(ellipse 80% 60% at 20% 40%, rgba(0, 124, 240, 0.18) 0%, transparent 60%),
+    radial-gradient(ellipse 60% 50% at 80% 20%, rgba(121, 40, 202, 0.15) 0%, transparent 55%),
+    radial-gradient(ellipse 70% 60% at 60% 80%, rgba(255, 0, 128, 0.10) 0%, transparent 55%),
+    radial-gradient(ellipse 50% 40% at 10% 80%, rgba(80, 227, 194, 0.12) 0%, transparent 50%),
+    radial-gradient(ellipse 40% 30% at 90% 90%, rgba(249, 203, 40, 0.08) 0%, transparent 50%);
+}
+
+/* ─────────────────────────────────────────────
+   HERO ACCENT — "Any Target Size" solid blue
+───────────────────────────────────────────── */
+.hero-accent {
+  color: #1a6fd4;
+}
+[data-theme="dark"] .hero-accent {
+  color: #5aabff;
+}
+
+
+/* ─────────────────────────────────────────────
+   PRESET PILL BUTTON (target size selector)
+───────────────────────────────────────────── */
+.preset-pill {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-family: var(--font-sans);
+  font-size: 14px;
+  font-weight: 500;
+  line-height: 20px;
+  padding: 6px 16px;
+  border-radius: 64px;
+  border: 1px solid var(--color-hairline);
+  background-color: var(--color-elevated);
+  color: var(--color-ink);
+  cursor: pointer;
+  transition: all 0.15s ease;
+  white-space: nowrap;
+}
+.preset-pill:hover {
+  border-color: var(--color-body);
+}
+/* Light mode active: dark bg + white text */
+.preset-pill.active {
+  background-color: #171717;
+  color: #ffffff;
+  border-color: #171717;
+}
+/* Dark mode active: white bg + dark text — high contrast */
+[data-theme="dark"] .preset-pill.active {
+  background-color: #f0f0f0;
+  color: #111111;
+  border-color: #f0f0f0;
+}
+
+/* ─────────────────────────────────────────────
+   UPLOAD DROP ZONE
+───────────────────────────────────────────── */
+.drop-zone {
+  border: 1.5px dashed var(--color-hairline);
+  border-radius: var(--radius-lg);
+  background-color: var(--color-elevated);
+  cursor: pointer;
+  transition: border-color 0.2s ease, background-color 0.2s ease;
+}
+.drop-zone:hover,
+.drop-zone.dragover {
+  border-color: var(--color-body);
+  background-color: var(--color-hairline-soft);
+}
+
+/* ─────────────────────────────────────────────
+   PROGRESS SPINNER
+───────────────────────────────────────────── */
+@keyframes spin {
+  to { transform: rotate(360deg); }
+}
+.spinner {
+  width: 20px;
+  height: 20px;
+  border: 2px solid var(--color-hairline);
+  border-top-color: var(--color-ink);
+  border-radius: 50%;
+  animation: spin 0.7s linear infinite;
+  display: inline-block;
+  flex-shrink: 0;
+}
+
+/* ─────────────────────────────────────────────
+   COMPRESSION RESULT BADGE
+───────────────────────────────────────────── */
+.badge-success {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  font-size: 12px;
+  font-weight: 500;
+  color: #0050c8;
+  background-color: #dce9ff;
+  border-radius: var(--radius-full);
+  padding: 2px 8px;
+}
+[data-theme="dark"] .badge-success {
+  color: #90c8ff;
+  background-color: rgba(90, 171, 255, 0.18);
+}
+.badge-warning {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  font-size: 12px;
+  font-weight: 500;
+  color: #ab570a;
+  background-color: #ffefcf;
+  border-radius: var(--radius-full);
+  padding: 2px 8px;
+}
+[data-theme="dark"] .badge-warning {
+  color: #f5a623;
+  background-color: rgba(245, 166, 35, 0.15);
+}
+
+/* ─────────────────────────────────────────────
+   IMAGE PREVIEW THUMBNAIL
+───────────────────────────────────────────── */
+.img-thumb {
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--color-hairline);
+  background-color: var(--color-hairline-soft);
+}
+
+/* ─────────────────────────────────────────────
+   SCROLLBAR STYLING
+───────────────────────────────────────────── */
+::-webkit-scrollbar {
+  width: 6px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  background-color: var(--color-hairline);
+  border-radius: 3px;
+}
+
+/* ─────────────────────────────────────────────
+   FOCUS STYLES (accessibility)
+───────────────────────────────────────────── */
+:focus-visible {
+  outline: 2px solid var(--color-link);
+  outline-offset: 2px;
+  border-radius: 2px;
+}
+
+/* ─────────────────────────────────────────────
+   DARK MODE — BUTTON OVERRIDES
+   (btn-primary / btn-sm-primary are hardcoded
+    #171717 in base; flip to white in dark mode)
+───────────────────────────────────────────── */
+[data-theme="dark"] .btn-primary {
+  background-color: #ffffff;
+  color: #111111;
+}
+[data-theme="dark"] .btn-primary:hover {
+  background-color: #e0e0e0;
+}
+[data-theme="dark"] .btn-primary:disabled {
+  background-color: #444444;
+  color: #888888;
+  opacity: 1;
+}
+
+[data-theme="dark"] .btn-sm-primary {
+  background-color: #f0f0f0;
+  color: #111111;
+}
+[data-theme="dark"] .btn-sm-primary:hover {
+  background-color: #d8d8d8;
+}
+[data-theme="dark"] .btn-sm-primary:disabled {
+  background-color: #333333;
+  color: #666666;
+  opacity: 1;
+}
+
+/* ─────────────────────────────────────────────
+   DARK MODE — INPUT / SELECT OVERRIDES
+───────────────────────────────────────────── */
+[data-theme="dark"] .input-field {
+  background-color: #1e1e1e;
+  color: #f0f0f0;
+  border-color: #3d3d3d;
+  color-scheme: dark;
+}
+[data-theme="dark"] .input-field:focus {
+  border-color: #888888;
+}
+[data-theme="dark"] .input-field::placeholder {
+  color: #555555;
+}
+
+/* Select element — force light text on dark bg */
+[data-theme="dark"] select.input-field {
+  color: #f0f0f0;
+  background-color: #1e1e1e;
+}
+[data-theme="dark"] select.input-field option {
+  background-color: #1e1e1e;
+  color: #f0f0f0;
+}
+
+/* ─────────────────────────────────────────────
+   DARK MODE — CARD / SURFACE IMPROVEMENTS
+───────────────────────────────────────────── */
+
+/* "How it works" icon containers */
+[data-theme="dark"] .card {
+  box-shadow: none;
+}
+
+/* Elevated section (How it works background) */
+[data-theme="dark"] section[style*="background-color: var(--color-elevated)"],
+[data-theme="dark"] section[style*="background-color:var(--color-elevated)"] {
+  background-color: #141414;
+}
+
+/* ─────────────────────────────────────────────
+   DARK MODE — BADGE IMPROVEMENTS
+───────────────────────────────────────────── */
+[data-theme="dark"] .badge-warning {
+  color: #ffc066;
+  background-color: rgba(245, 166, 35, 0.2);
+}
+
+/* ─────────────────────────────────────────────
+   DARK MODE — DROP ZONE
+───────────────────────────────────────────── */
+[data-theme="dark"] .drop-zone {
+  border-color: #3d3d3d;
+  background-color: #141414;
+}
+[data-theme="dark"] .drop-zone:hover,
+[data-theme="dark"] .drop-zone.dragover {
+  border-color: #888888;
+  background-color: #1e1e1e;
+}
+
+/* ─────────────────────────────────────────────
+   DARK MODE — SPINNER
+───────────────────────────────────────────── */
+[data-theme="dark"] .spinner {
+  border-color: #3d3d3d;
+  border-top-color: #f0f0f0;
+}

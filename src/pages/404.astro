@@ -1,0 +1,364 @@
+---
+import Layout from '../layouts/Layout.astro';
+import Header from '../components/Header.astro';
+import Footer from '../components/Footer.astro';
+
+const quickLinks = [
+  {
+    title: 'Compress Images',
+    desc: 'Compress JPG, PNG, and WebP to any target file size.',
+    href: '/',
+    icon: 'image',
+  },
+  {
+    title: 'How It Works',
+    desc: 'Learn about our private in-browser binary compression algorithm.',
+    href: '/how-it-works',
+    icon: 'cpu',
+  },
+  {
+    title: 'FAQ',
+    desc: 'Answers to common questions about sizes, privacy, and limits.',
+    href: '/faq',
+    icon: 'help',
+  },
+  {
+    title: 'Contact Support',
+    desc: 'Reach out to our team if you need assistance or spotted a bug.',
+    href: '/contact',
+    icon: 'mail',
+  },
+];
+---
+
+<Layout
+  title="404: Page Not Found — CompressMyImg"
+  description="The page you are looking for does not exist, has been removed, or the link may be broken."
+  canonical="https://compressmyimg.com/404"
+  robots="noindex, follow"
+>
+  <Header />
+
+  <main id="main-content" class="error-page hero-mesh">
+    <div class="container-main error-container">
+      
+      <!-- Eyebrow Badge -->
+      <div class="error-badge-wrap">
+        <span class="error-badge">
+          <span class="error-badge-dot" aria-hidden="true"></span>
+          <span class="eyebrow" data-i18n="error404.eyebrow">404 Error</span>
+        </span>
+      </div>
+
+      <!-- Large Gradient 404 Display -->
+      <div class="error-code-wrap" aria-hidden="true">
+        <span class="error-code-text">404</span>
+      </div>
+
+      <!-- Heading and message -->
+      <h1 class="error-title" data-i18n="error404.title">
+        Page Not Found
+      </h1>
+      <p class="error-desc" data-i18n="error404.desc">
+        The page you are looking for doesn’t exist, has been removed, or the link may be broken.
+      </p>
+
+      <!-- Action buttons -->
+      <div class="error-actions">
+        <a href="/" class="btn-primary error-btn-primary" id="error-home-btn">
+          <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="m3 9 9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/>
+            <polyline points="9 22 9 12 15 12 15 22"/>
+          </svg>
+          <span data-i18n="error404.homeBtn">Back to Home</span>
+        </a>
+        <button
+          type="button"
+          class="btn-secondary error-btn-secondary"
+          id="error-back-btn"
+          onclick="if(window.history.length > 1) { window.history.back(); } else { window.location.href = '/'; }"
+        >
+          <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="m12 19-7-7 7-7"/>
+            <path d="M19 12H5"/>
+          </svg>
+          <span data-i18n="error404.backBtn">Go Back</span>
+        </button>
+      </div>
+
+      <!-- Quick Navigation Section -->
+      <div class="error-links-section">
+        <p class="error-links-heading" data-i18n="error404.helpfulLinks">
+          Or explore these popular pages:
+        </p>
+
+        <div class="error-links-grid">
+          {quickLinks.map(item => (
+            <a href={item.href} class="card error-link-card">
+              <div class="error-link-header">
+                <div class="error-link-icon-wrap" aria-hidden="true">
+                  {item.icon === 'image' && (
+                    <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                      <rect width="18" height="18" x="3" y="3" rx="2" ry="2"/>
+                      <circle cx="9" cy="9" r="2"/>
+                      <path d="m21 15-3.086-3.086a2 2 0 0 0-2.828 0L6 21"/>
+                    </svg>
+                  )}
+                  {item.icon === 'cpu' && (
+                    <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                      <rect width="16" height="16" x="4" y="4" rx="2"/>
+                      <path d="M9 9h6v6H9z"/>
+                      <path d="M9 1v3M15 1v3M9 20v3M15 20v3M20 9h3M20 14h3M1 9h3M1 14h3"/>
+                    </svg>
+                  )}
+                  {item.icon === 'help' && (
+                    <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                      <circle cx="12" cy="12" r="10"/>
+                      <path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"/>
+                      <line x1="12" y1="17" x2="12.01" y2="17"/>
+                    </svg>
+                  )}
+                  {item.icon === 'mail' && (
+                    <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                      <rect width="20" height="16" x="2" y="4" rx="2"/>
+                      <path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/>
+                    </svg>
+                  )}
+                </div>
+                <span class="error-link-title">{item.title}</span>
+                <span class="error-link-arrow" aria-hidden="true">&rarr;</span>
+              </div>
+              <p class="error-link-desc">{item.desc}</p>
+            </a>
+          ))}
+        </div>
+      </div>
+
+    </div>
+  </main>
+
+  <Footer />
+</Layout>
+
+<style>
+  .error-page {
+    min-height: calc(100vh - 65px - 280px);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 72px 0 96px;
+  }
+
+  .error-container {
+    max-width: 760px;
+    margin: 0 auto;
+    text-align: center;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+  }
+
+  /* Eyebrow badge */
+  .error-badge-wrap {
+    margin-bottom: 20px;
+  }
+
+  .error-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 6px 14px;
+    border-radius: var(--radius-pill);
+    background-color: var(--color-elevated);
+    border: 1px solid var(--color-hairline);
+    box-shadow: 0 1px 2px rgba(0, 0, 0, 0.04);
+  }
+
+  .error-badge-dot {
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background-color: #0070f3;
+    animation: badge-pulse 2s infinite ease-in-out;
+  }
+
+  @keyframes badge-pulse {
+    0%, 100% {
+      opacity: 1;
+      transform: scale(1);
+    }
+    50% {
+      opacity: 0.4;
+      transform: scale(0.85);
+    }
+  }
+
+  /* 404 Big Numeric Typography */
+  .error-code-wrap {
+    user-select: none;
+    line-height: 0.9;
+    margin-bottom: 12px;
+  }
+
+  .error-code-text {
+    font-family: var(--font-sans);
+    font-size: clamp(84px, 16vw, 140px);
+    font-weight: 700;
+    letter-spacing: -0.06em;
+    background: linear-gradient(135deg, #0070f3 0%, #7928ca 50%, #ff0080 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    display: inline-block;
+  }
+
+  [data-theme="dark"] .error-code-text {
+    background: linear-gradient(135deg, #50e3c2 0%, #007cf0 40%, #7928ca 80%, #ff0080 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+  }
+
+  /* Heading & Description */
+  .error-title {
+    font-family: var(--font-sans);
+    font-size: clamp(26px, 4vw, 36px);
+    font-weight: 600;
+    line-height: 1.2;
+    letter-spacing: -0.03em;
+    color: var(--color-ink);
+    margin: 0 0 12px;
+  }
+
+  .error-desc {
+    font-size: 16px;
+    line-height: 26px;
+    color: var(--color-body);
+    max-width: 520px;
+    margin: 0 0 32px;
+  }
+
+  /* Action buttons */
+  .error-actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+    margin-bottom: 56px;
+  }
+
+  .error-btn-primary {
+    padding: 10px 24px;
+    font-size: 15px;
+    text-decoration: none;
+  }
+
+  .error-btn-secondary {
+    padding: 10px 22px;
+    font-size: 15px;
+  }
+
+  /* Helpful links section */
+  .error-links-section {
+    width: 100%;
+    border-top: 1px solid var(--color-hairline);
+    padding-top: 40px;
+    text-align: left;
+  }
+
+  .error-links-heading {
+    font-size: 13px;
+    font-weight: 500;
+    color: var(--color-mute);
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    margin: 0 0 20px;
+    text-align: center;
+  }
+
+  .error-links-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 16px;
+  }
+
+  .error-link-card {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    text-decoration: none;
+    transition: transform 0.15s ease, border-color 0.15s ease, box-shadow 0.15s ease;
+    padding: 18px 20px;
+  }
+
+  .error-link-card:hover {
+    transform: translateY(-2px);
+    border-color: var(--color-body);
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+  }
+
+  [data-theme="dark"] .error-link-card:hover {
+    box-shadow: 0 4px 14px rgba(0, 0, 0, 0.35);
+  }
+
+  .error-link-header {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+
+  .error-link-icon-wrap {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 32px;
+    height: 32px;
+    border-radius: var(--radius-sm);
+    background-color: var(--color-hairline-soft);
+    color: var(--color-ink);
+    flex-shrink: 0;
+  }
+
+  .error-link-title {
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--color-ink);
+    flex: 1;
+  }
+
+  .error-link-arrow {
+    font-size: 16px;
+    color: var(--color-mute);
+    transition: transform 0.15s ease, color 0.15s ease;
+  }
+
+  .error-link-card:hover .error-link-arrow {
+    transform: translateX(4px);
+    color: var(--color-link);
+  }
+
+  .error-link-desc {
+    font-size: 13px;
+    line-height: 18px;
+    color: var(--color-mute);
+    margin: 0;
+    padding-left: 42px;
+  }
+
+  @media (max-width: 640px) {
+    .error-page {
+      padding: 48px 0 64px;
+    }
+    .error-links-grid {
+      grid-template-columns: 1fr;
+    }
+    .error-actions {
+      flex-direction: column;
+      width: 100%;
+      max-width: 280px;
+    }
+    .error-btn-primary,
+    .error-btn-secondary {
+      width: 100%;
+    }
+  }
+</style>
