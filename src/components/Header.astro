@@ -87,7 +87,7 @@ function isActive(href: string): boolean {
         style="padding: 6px 10px; min-width: 36px;"
       >
         <!-- Sun icon (shown in dark mode) -->
-        <svg id="icon-sun" width="16" height="16" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg" style="display: none;" aria-hidden="true">
+        <svg id="icon-sun" width="16" height="16" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
           <circle cx="8" cy="8" r="3" stroke="currentColor" stroke-width="1.5"/>
           <line x1="8" y1="1" x2="8" y2="3" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
           <line x1="8" y1="13" x2="8" y2="15" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
@@ -180,7 +180,7 @@ function isActive(href: string): boolean {
         class="btn-sm nav-mobile-ctrl-btn"
         aria-label="Toggle dark mode"
       >
-        <svg id="icon-sun-mobile" width="16" height="16" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg" style="display: none;" aria-hidden="true">
+        <svg id="icon-sun-mobile" width="16" height="16" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
           <circle cx="8" cy="8" r="3" stroke="currentColor" stroke-width="1.5"/>
           <line x1="8" y1="1" x2="8" y2="3" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
           <line x1="8" y1="13" x2="8" y2="15" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
@@ -204,18 +204,9 @@ function isActive(href: string): boolean {
   // ── Helpers ──────────────────────────────────────────────────────────────
   function applyTheme(theme: string) {
     document.documentElement.setAttribute('data-theme', theme);
-    localStorage.setItem('cmi-theme', theme);
-    const isDark = theme === 'dark';
-
-    const iconSun      = document.getElementById('icon-sun')        as SVGElement | null;
-    const iconMoon     = document.getElementById('icon-moon')       as SVGElement | null;
-    const iconSunMob   = document.getElementById('icon-sun-mobile') as SVGElement | null;
-    const iconMoonMob  = document.getElementById('icon-moon-mobile') as SVGElement | null;
-
-    if (iconSun)     iconSun.style.display     = isDark ? 'block' : 'none';
-    if (iconMoon)    iconMoon.style.display     = isDark ? 'none'  : 'block';
-    if (iconSunMob)  iconSunMob.style.display   = isDark ? 'block' : 'none';
-    if (iconMoonMob) iconMoonMob.style.display  = isDark ? 'none'  : 'block';
+    try {
+      localStorage.setItem('cmi-theme', theme);
+    } catch (e) {}
   }
 
   // ── Theme init ───────────────────────────────────────────────────────────

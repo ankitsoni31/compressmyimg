@@ -574,6 +574,16 @@ body {
   display: block;
 }
 
+#icon-sun, #icon-sun-mobile {
+  display: none;
+}
+[data-theme="dark"] #icon-sun, [data-theme="dark"] #icon-sun-mobile {
+  display: block;
+}
+[data-theme="dark"] #icon-moon, [data-theme="dark"] #icon-moon-mobile {
+  display: none;
+}
+
 .logo-text-primary {
   color: #0A0A0A;
 }
