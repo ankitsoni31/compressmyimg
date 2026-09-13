@@ -17,6 +17,7 @@
     "@tailwindcss/vite": "^4.3.3",
     "astro": "^7.3.2",
     "jszip": "^3.10.2",
+    "puppeteer": "^25.10.0",
     "tailwindcss": "^4.3.3"
   },
   "allowScripts": {

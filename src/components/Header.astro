@@ -349,7 +349,9 @@ function isActive(href: string): boolean {
     });
 
     dropdown.querySelectorAll('.lang-option').forEach(opt => {
-      opt.addEventListener('click', () => {
+      opt.addEventListener('click', (e) => {
+        e.preventDefault();
+        e.stopPropagation();
         const lang = (opt as HTMLElement).dataset.lang || 'en';
         // Apply the language via the centralized i18n engine
         if (typeof (window as any).CMILang !== 'undefined') {
@@ -398,7 +400,7 @@ function isActive(href: string): boolean {
 
   .nav-logo-text {
     font-family: var(--font-sans);
-    font-size: 16px;
+    font-size: 20px;
     font-weight: 600;
     letter-spacing: -0.3px;
     color: var(--color-ink);
