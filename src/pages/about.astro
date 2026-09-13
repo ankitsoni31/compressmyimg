@@ -5,10 +5,14 @@ import Footer from '../components/Footer.astro';
 
 const sections = [
   {
+    hKey: 'about.sections.0.h',
+    pKey: 'about.sections.0.p',
     h: 'Who We Are',
     p: 'CompressMyImg is a dedicated platform built by a team of web performance enthusiasts. We believe that image compression should be fast, completely private, and highly accessible without any complicated software or sign-up requirements.',
   },
   {
+    hKey: 'about.sections.1.h',
+    pKey: 'about.sections.1.p',
     h: 'Our Mission',
     p: 'Our mission is to provide an ultra-fast, client-side image compression tool that helps users reduce file sizes without sacrificing quality. By leveraging your device’s processing power, we ensure that your photos never leave your device.',
   },
@@ -25,7 +29,7 @@ const sections = [
     <section style="padding: 80px 0 96px;">
       <div class="container-main" style="max-width: 680px;">
         <p class="eyebrow" style="margin: 0 0 16px; letter-spacing: 0.08em;">
-          Company
+          <span data-i18n="about.page.eyebrow1">Company</span>
         </p>
         <h1
           style="
@@ -38,20 +42,20 @@ const sections = [
             margin: 0 0 8px;
           "
         >
-          About Us
+          <span data-i18n="about.page.h1">About Us</span>
         </h1>
         <p class="eyebrow" style="margin: 0 0 40px; text-transform: none; font-size: 13px; letter-spacing: 0;">
-          Making web performance accessible
+          <span data-i18n="about.page.eyebrow2">Making web performance accessible</span>
         </p>
 
         <div style="font-size: 14px; line-height: 24px; color: var(--color-body); display: flex; flex-direction: column; gap: 32px;">
           {sections.map(s => (
             <div>
               <h2 style="font-size: 16px; font-weight: 600; color: var(--color-ink); margin: 0 0 8px;">
-                {s.h}
+                <span data-i18n={s.hKey}>{s.h}</span>
               </h2>
               <p style="margin: 0;">
-                {s.p}
+                <span data-i18n={s.pKey}>{s.p}</span>
               </p>
             </div>
           ))}
