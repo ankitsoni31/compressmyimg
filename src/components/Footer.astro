@@ -10,15 +10,13 @@ const year = new Date().getFullYear();
       <!-- Column 1 -->
       <div class="footer-col footer-col-brand">
         <a href="/" class="footer-logo">
-          <span class="footer-logo-badge" aria-hidden="true">
-            <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
-              <path d="m3 15 4-8 4 8"/>
-              <path d="M4 13h6"/>
-              <circle cx="18" cy="12" r="3"/>
-              <path d="M21 9v6"/>
-            </svg>
+          <span class="logo-icon-wrapper" aria-hidden="true">
+            <img src="/logo-icon-light.svg" alt="" class="logo-icon-light" width="30" height="30" />
+            <img src="/logo-icon-dark.svg" alt="" class="logo-icon-dark" width="30" height="30" />
           </span>
-          <span class="footer-logo-text">CompressMyImg</span>
+          <span class="footer-logo-text">
+            <span class="logo-text-primary">CompressMy</span><span class="logo-text-accent">Img</span>
+          </span>
         </a>
         <p class="footer-desc">
           Free image compression to any target file size.<br>
@@ -89,24 +87,7 @@ const year = new Date().getFullYear();
     margin-bottom: 12px;
     flex-shrink: 0;
   }
-  .footer-logo-badge {
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    width: 30px;
-    height: 30px;
-    background: #111;
-    color: #ffffff;
-    border-radius: 8px;
-    border: 1.5px solid rgba(0,0,0,0.08);
-    box-shadow: 0 1px 4px rgba(0,0,0,0.15);
-    flex-shrink: 0;
-  }
-  [data-theme="dark"] .footer-logo-badge {
-    background: #ffffff;
-    color: #111111;
-    border-color: rgba(0,0,0,0.08);
-  }
+
   .footer-logo-text {
     font-family: var(--font-sans);
     font-size: 16px;
