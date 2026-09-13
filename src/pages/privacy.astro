@@ -5,28 +5,44 @@ import Footer from '../components/Footer.astro';
 
 const sections = [
   { hKey: 'priv.page.h1', pKey: 'priv.page.p1',
-    h: 'No image uploads',
-    p: 'CompressMyImg compresses images entirely within your browser using the HTML5 Canvas API. Your images are never sent to any server. They never leave your device.',
+    h: 'No Image Uploads',
+    p: 'CompressMyImg is designed to process images directly in your web browser. Image compression takes place on your device using browser-based technologies.<br><br>Images selected for compression are not intentionally uploaded to or permanently stored on CompressMyImg servers.',
   },
   { hKey: 'priv.page.h2', pKey: 'priv.page.p2',
-    h: 'No accounts or personal data',
-    p: 'We do not ask you to create an account, provide an email address, or share any personal information. There is no login, no registration, and no profile stored anywhere.',
+    h: 'No Accounts or Personal Data',
+    p: 'You do not need to create an account, log in, or register to use CompressMyImg.<br><br>The image compression tool does not require you to provide personal information to use its core functionality.',
   },
   { hKey: 'priv.page.h3', pKey: 'priv.page.p3',
-    h: 'Local storage',
-    p: "We store only your chosen light/dark theme preference and language preference in your browser's localStorage. No cookies are set.",
+    h: 'Local Storage',
+    p: 'CompressMyImg uses your browser\'s local storage to remember your selected preferences, such as:<br><br><ul><li>Light or dark theme preference</li><li>Language preference</li></ul><br>These preferences remain in your browser and are not used by CompressMyImg to create a user profile.',
   },
   { hKey: 'priv.page.h4', pKey: 'priv.page.p4',
-    h: 'Analytics',
-    p: 'We may use privacy-respecting, anonymous analytics (such as page-view counts) to understand how the tool is used. No personally identifiable information is collected or stored.',
+    h: 'Cookies',
+    p: 'CompressMyImg does not intentionally use cookies for advertising, user tracking, or personalized profiling.',
   },
   { hKey: 'priv.page.h5', pKey: 'priv.page.p5',
-    h: 'Third-party services',
-    p: 'The site loads fonts from Google Fonts. Google may process your IP address when fonts are requested. No other third-party scripts are loaded.',
+    h: 'Analytics',
+    p: 'CompressMyImg does not currently use third-party analytics or advertising tracking services.',
   },
   { hKey: 'priv.page.h6', pKey: 'priv.page.p6',
+    h: 'Third-Party Services',
+    p: 'The website uses Google Fonts to provide its typography. When fonts are requested, your browser may communicate with Google\'s servers to retrieve the required font resources.<br><br>No third-party service is intentionally used by CompressMyImg to receive or permanently store the images selected for compression.',
+  },
+  { hKey: 'priv.page.h7', pKey: 'priv.page.p7',
+    h: 'Image Processing',
+    p: 'Image compression is performed in the user\'s browser.<br><br>CompressMyImg is designed so that image files can be processed locally without requiring permanent server-side storage.<br><br>Actual processing behavior can depend on the browser, device, and features being used.',
+  },
+  { hKey: 'priv.page.h8', pKey: 'priv.page.p8',
+    h: 'Children\'s Privacy',
+    p: 'CompressMyImg does not knowingly collect personal information from children.<br><br>The service does not require users to create accounts or submit personal information to use the image compression tool.',
+  },
+  { hKey: 'priv.page.h9', pKey: 'priv.page.p9',
+    h: 'Changes to This Privacy Policy',
+    p: 'We may update this Privacy Policy when the website, its features, or its data practices change.<br><br>When the Privacy Policy is updated, the “Last updated” date at the top of this page will also be updated.',
+  },
+  { hKey: 'priv.page.h10', pKey: 'priv.page.p10',
     h: 'Contact',
-    p: 'If you have any privacy-related questions, please reach out via the contact information on our website.',
+    p: 'If you have questions or concerns about this Privacy Policy, please contact us at:<br><br><a href="mailto:support@compressmyimg.com" style="color: var(--color-link); text-decoration: none;">support@compressmyimg.com</a>',
   },
 ];
 ---
@@ -57,7 +73,7 @@ const sections = [
           <span data-i18n="priv.page.heading">Your privacy, by design</span>
         </h1>
         <p class="eyebrow" style="margin: 0 0 40px; text-transform: none; font-size: 13px; letter-spacing: 0;">
-          <span data-i18n="priv.page.date">Last updated: September 2026</span>
+          <span data-i18n="priv.page.date">Last updated: September 13, 2026</span>
         </p>
 
         <div style="font-size: 14px; line-height: 24px; color: var(--color-body); display: flex; flex-direction: column; gap: 32px;">
@@ -66,9 +82,8 @@ const sections = [
               <h2 style="font-size: 16px; font-weight: 600; color: var(--color-ink); margin: 0 0 8px;">
                 <span data-i18n={s.hKey}>{s.h}</span>
               </h2>
-              <p style="margin: 0;">
-                <span data-i18n={s.pKey}>{s.p}</span>
-              </p>
+              <div style="margin: 0; font-size: 14px; line-height: 24px; color: var(--color-body);" data-i18n-html={s.pKey} set:html={s.p}>
+              </div>
             </div>
           ))}
         </div>
